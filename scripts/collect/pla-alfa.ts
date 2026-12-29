@@ -46,62 +46,71 @@ export function scanPdfBufferForMunis(buf: Buffer): { readable: boolean; noneAff
   return { readable, noneAffected, matches };
 }
 
+const PLA_ALFA_ARCGIS_URL =
+  "https://services7.arcgis.com/ZCqVt1fRXwwK6GF4/arcgis/rest/services/Pla_Alfa_Municipal_Avui_FL_alternatiu_VW/FeatureServer/0/query?where=CODIMUNI%20IN%20(%27080692%27,%27080253%27,%27081271%27)&outFields=NOMMUNI,PERIL_M,CODIMUNI&returnGeometry=false&f=json";
+
 export async function collectPlaAlfa(now = new Date()): Promise<PlaAlfaResult> {
   const fetchedAt = now.toISOString();
   const alerts: PlaAlfaResult['alerts'] = [];
 
   try {
-    const [res4, res3] = await Promise.all([
-      fetchWithTimeout(PLA_ALFA_4_PDF),
-      fetchWithTimeout(PLA_ALFA_3_PDF),
-    ]);
-
-    if (!res4.ok && !res3.ok) {
-      throw new Error(`Pla Alfa PDF HTTP error: L4=${res4.status}, L3=${res3.status}`);
+    const res = await fetchWithTimeout(PLA_ALFA_ARCGIS_URL);
+    if (!res.ok) {
+      throw new Error(`Pla Alfa ArcGIS HTTP ${res.status}`);
     }
 
-    const buf4 = res4.ok ? Buffer.from(await res4.arrayBuffer()) : Buffer.alloc(0);
-    const buf3 = res3.ok ? Buffer.from(await res3.arrayBuffer()) : Buffer.alloc(0);
+    const raw = await res.text();
+    const data = JSON.parse(raw) as {
+      features?: Array<{ attributes?: { NOMMUNI?: string; PERIL_M?: number; CODIMUNI?: string } }>;
+      error?: { message?: string };
+    };
 
-    const scan4 = buf4.length ? scanPdfBufferForMunis(buf4) : { readable: false, noneAffected: false, matches: [] };
-    const scan3 = buf3.length ? scanPdfBufferForMunis(buf3) : { readable: false, noneAffected: false, matches: [] };
+    if (data.error) {
+      throw new Error(`Pla Alfa ArcGIS error: ${data.error.message ?? 'unknown'}`);
+    }
 
-    let level: number | null = null;
-    let affectedMunis: string[] = [];
+    const features = data.features ?? [];
+    if (features.length === 0) {
+      throw new Error('Pla Alfa ArcGIS returned 0 Montserrat municipalities');
+    }
 
-    if (scan4.matches.length > 0) {
-      level = 4;
-      affectedMunis = scan4.matches;
+    let maxLevel = 0;
+    const affectedMunis: string[] = [];
+
+    for (const f of features) {
+      const lvl = f.attributes?.PERIL_M;
+      const name = f.attributes?.NOMMUNI;
+      if (typeof lvl === 'number') {
+        if (lvl > maxLevel) maxLevel = lvl;
+        if (lvl >= 3 && name) affectedMunis.push(name);
+      }
+    }
+
+    if (maxLevel >= 4) {
       alerts.push({
         severity: 'critical',
         code: 'FIRE_LEVEL_4',
-        message: `Pla Alfa NIVELL 4 actiu a Montserrat (${affectedMunis.join(', ')})! Accés al Parc Natural restringit.`,
+        message: `Pla Alfa NIVELL ${maxLevel} actiu a Montserrat (${affectedMunis.join(', ')})! Accés al Parc Natural restringit.`,
       });
-    } else if (scan3.matches.length > 0) {
-      level = 3;
-      affectedMunis = scan3.matches;
+    } else if (maxLevel === 3) {
       alerts.push({
         severity: 'warning',
         code: 'FIRE_LEVEL_3',
         message: `Pla Alfa NIVELL 3 actiu a Montserrat (${affectedMunis.join(', ')}).`,
       });
-    } else if (scan4.readable || scan3.readable || (res4.ok && res3.ok && buf4.length < 60000 && buf3.length < 60000)) {
-      // Official small empty-list PDFs (or readable with zero Montserrat matches) -> Level 0/low
-      level = 0;
     }
 
     return {
-      level,
+      level: maxLevel,
       affectedMunis,
       alerts,
       snapshot: {
         source_key: 'pla_alfa',
         source_url: 'https://interior.gencat.cat/plaalfa',
         fetched_at: fetchedAt,
-        http_status: res4.ok ? res4.status : res3.status,
-        content_hash: sha256(Buffer.concat([buf4, buf3])),
-        parse_ok: level !== null,
-        error_message: level === null ? 'Unable to confirm Pla Alfa PDF text' : undefined,
+        http_status: res.status,
+        content_hash: sha256(raw),
+        parse_ok: true,
       },
     };
   } catch (err) {
