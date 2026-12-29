@@ -1,0 +1,92 @@
+---
+import { computeDisplayState, isItemExpired, type StatusItem, type TrafficLight } from '../lib/schema';
+import { UI, type Lang } from '../i18n/translations';
+
+interface Props {
+  item: StatusItem;
+  lang: Lang;
+}
+
+const { item, lang } = Astro.props;
+const t = UI[lang];
+const displayState = computeDisplayState(item);
+const expired = isItemExpired(item);
+
+const title = lang === 'ca' ? item.title_ca : lang === 'es' ? item.title_es : item.title_en;
+const summary = lang === 'ca' ? item.summary_ca : lang === 'es' ? item.summary_es : item.summary_en;
+
+const badgeStyles: Record<TrafficLight, { bg: string; fg: string; dot: string; icon: string }> = {
+  OPEN: { bg: 'bg-[var(--open-bg)]', fg: 'text-[var(--open-fg)]', dot: 'bg-[var(--open-dot)]', icon: '✓' },
+  CAUTION: { bg: 'bg-[var(--caution-bg)]', fg: 'text-[var(--caution-fg)]', dot: 'bg-[var(--caution-dot)]', icon: '▲' },
+  CLOSED: { bg: 'bg-[var(--closed-bg)]', fg: 'text-[var(--closed-fg)]', dot: 'bg-[var(--closed-dot)]', icon: '✕' },
+  UNCONFIRMED: { bg: 'bg-[var(--unconf-bg)]', fg: 'text-[var(--unconf-fg)]', dot: 'bg-[var(--unconf-dot)]', icon: '?' },
+};
+
+const style = badgeStyles[displayState];
+---
+
+<article
+  class="status-card flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs"
+  data-status-card
+  data-raw-state={item.state}
+  data-source-url={item.source_url}
+  data-expires-at={item.expires_at}
+  data-label-unconfirmed={t.states.UNCONFIRMED}
+  data-label-closed={t.states.CLOSED}
+>
+  <div class="space-y-2.5">
+    <div class="flex items-start justify-between gap-2">
+      <h3 class="font-bold text-[var(--text-primary)]">{title}</h3>
+      <span
+        data-state-badge
+        class={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold ${style.bg} ${style.fg}`}
+      >
+        <span aria-hidden="true" data-state-icon>{style.icon}</span>
+        <span data-state-text>{t.states[displayState]}</span>
+      </span>
+    </div>
+
+    <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{summary}</p>
+
+    {expired && (
+      <p class="inline-block rounded bg-[var(--unconf-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--unconf-fg)]">
+        ⏱ {t.expiredBadge}
+      </p>
+    )}
+
+    {item.sub_indicators && item.sub_indicators.length > 0 && (
+      <ul class="space-y-1 border-t border-[var(--border-subtle)] pt-2 text-xs">
+        {item.sub_indicators.map((sub) => {
+          const subLabel = lang === 'ca' ? sub.label_ca : lang === 'es' ? sub.label_es : sub.label_en;
+          const subStyle = badgeStyles[sub.state];
+          return (
+            <li class="flex items-center justify-between text-[var(--text-secondary)]">
+              <span>{subLabel}</span>
+              <span class={`font-semibold ${subStyle.fg}`}>
+                {subStyle.icon} {t.states[sub.state]}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </div>
+
+  <div class="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5 text-xs text-[var(--text-secondary)]">
+    <a
+      href={item.source_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-medium text-[var(--accent)] hover:underline"
+    >
+      {t.sourceLabel}: {item.source_name} ↗
+    </a>
+    <time datetime={item.verified_at} class="tabular-nums opacity-80">
+      {new Date(item.verified_at).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'ca-ES', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Europe/Madrid',
+      })}
+    </time>
+  </div>
+</article>

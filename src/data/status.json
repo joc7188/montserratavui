@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-29T07:15:00Z",
+  "station": {
+    "code": "WN",
+    "name": "Montserrat - Sant Dimes (918 m)",
+    "temp_c": 8,
+    "wind_kmh": 15,
+    "fire_level": 0
+  },
+  "items": [
+    {
+      "id": "trails-general",
+      "area": "TRAILS",
+      "sub_key": "general",
+      "state": "OPEN",
+      "source_name": "Patronat de la Muntanya",
+      "source_url": "https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/Consells/consells.html",
+      "verified_at": "2026-12-27T07:00:00Z",
+      "expires_at": "2026-12-28T07:00:00Z",
+      "title_ca": "Senders i Parc Natural",
+      "title_es": "Senderos y Parque Natural",
+      "title_en": "Trails & Natural Park",
+      "summary_ca": "Sense confirmació oficial recent de l'estat dels camins i batudes. Consulta la font abans de sortir.",
+      "summary_es": "Sin confirmación oficial reciente del estado de caminos y batidas. Consulta la fuente antes de salir.",
+      "summary_en": "No recent official confirmation on trail conditions. Check the official source before heading out.",
+      "sub_indicators": [
+        { "label_ca": "Sant Jeroni", "label_es": "Sant Jeroni", "label_en": "Sant Jeroni", "state": "UNCONFIRMED" },
+        { "label_ca": "Batudes senglar", "label_es": "Batidas jabalí", "label_en": "Hunting notices", "state": "UNCONFIRMED" }
+      ]
+    },
+    {
+      "id": "climbing-general",
+      "area": "CLIMBING",
+      "sub_key": "general",
+      "state": "CAUTION",
+      "source_name": "Patronat · Mapa Regulació",
+      "source_url": "https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/index.html",
+      "verified_at": "2026-12-29T06:30:00Z",
+      "expires_at": "2027-01-05T06:30:00Z",
+      "title_ca": "Escalada",
+      "title_es": "Escalada",
+      "title_en": "Rock Climbing",
+      "summary_ca": "Revisa les zones regulades per nidificació i clausures puntuals (sector Columpi) al mapa oficial.",
+      "summary_es": "Revisa las zonas reguladas por nidificación y clausuras puntuales (sector Columpi) en el mapa oficial.",
+      "summary_en": "Check nesting regulations and specific sector closures (Columpi sector) on the official map.",
+      "sub_indicators": [
+        { "label_ca": "Nidificació", "label_es": "Nidificación", "label_en": "Nesting zones", "state": "CAUTION" },
+        { "label_ca": "Sector Columpi", "label_es": "Sector Columpi", "label_en": "Columpi sector", "state": "CLOSED" }
+      ]
+    },
+    {
+      "id": "roads-general",
+      "area": "ROADS",
+      "sub_key": "BP-1121",
+      "state": "CAUTION",
+      "source_name": "Servei Català de Trànsit",
+      "source_url": "https://transit.gencat.cat/",
+      "verified_at": "2026-12-29T07:00:00Z",
+      "expires_at": "2026-12-31T23:59:00Z",
+      "title_ca": "Carreteres i Pàrquings",
+      "title_es": "Carreteras y Parkings",
+      "title_en": "Roads & Parking",
+      "summary_ca": "Obres de consolidació de talussos a la BP-1121 i BP-1103. Pàrquing Monistrol-Vila gratuït.",
+      "summary_es": "Obras de consolidación de taludes en BP-1121 y BP-1103. Parking Monistrol-Vila gratuito.",
+      "summary_en": "Slope stabilization works on BP-1121 & BP-1103. Free parking at Monistrol-Vila.",
+      "sub_indicators": [
+        { "label_ca": "BP-1121 / BP-1103", "label_es": "BP-1121 / BP-1103", "label_en": "BP-1121 / BP-1103", "state": "CAUTION" },
+        { "label_ca": "Can Maçana (tancat 22/12–10/1)", "label_es": "Can Maçana (cerrado 22/12–10/1)", "label_en": "Can Maçana (closed 22/12–10/1)", "state": "CLOSED" }
+      ]
+    },
+    {
+      "id": "cremallera-general",
+      "area": "CREMALLERA",
+      "sub_key": "general",
+      "state": "OPEN",
+      "source_name": "FGC Dades Obertes",
+      "source_url": "https://dadesobertes.fgc.cat/",
+      "verified_at": "2026-12-29T07:00:00Z",
+      "expires_at": "2026-12-31T23:59:00Z",
+      "title_ca": "Tren R5 i Cremallera",
+      "title_es": "Tren R5 y Cremallera",
+      "title_en": "R5 Train & Rack Railway",
+      "summary_ca": "Línia R5 i Cremallera de Montserrat operatius. Funicular de Sant Joan i Santa Cova: consultar estat.",
+      "summary_es": "Línea R5 y Cremallera de Montserrat operativos. Funicular de Sant Joan y Santa Cova: consultar estado.",
+      "summary_en": "R5 train & Rack Railway operating normally. Check funiculars status separately.",
+      "sub_indicators": [
+        { "label_ca": "FGC R5 + Cremallera", "label_es": "FGC R5 + Cremallera", "label_en": "FGC R5 + Rack Railway", "state": "OPEN" },
+        { "label_ca": "Funicular Sant Joan", "label_es": "Funicular Sant Joan", "label_en": "Sant Joan Funicular", "state": "OPEN" }
+      ]
+    },
+    {
+      "id": "aeri-general",
+      "area": "AERI",
+      "sub_key": "general",
+      "state": "OPEN",
+      "source_name": "Aeri de Montserrat",
+      "source_url": "https://aeridemontserrat.com/horaris-i-tarifes/",
+      "verified_at": "2026-12-29T06:45:00Z",
+      "expires_at": "2026-12-31T23:59:00Z",
+      "title_ca": "Aeri de Montserrat",
+      "title_es": "Aeri de Montserrat",
+      "title_en": "Aeri Cable Car",
+      "summary_ca": "En funcionament avui (09:30–17:15). Avís: parada programada de l'11 de gener al 4 de febrer de 2027.",
+      "summary_es": "En funcionamiento hoy (09:30–17:15). Aviso: parada programada del 11 de enero al 4 de febrero de 2027.",
+      "summary_en": "Operating today (09:30–17:15). Notice: scheduled maintenance closure Jan 11 – Feb 4, 2027.",
+      "sub_indicators": [
+        { "label_ca": "Servei avui", "label_es": "Servicio hoy", "label_en": "Service today", "state": "OPEN" },
+        { "label_ca": "Adaptat PMR: No", "label_es": "Adaptado PMR: No", "label_en": "Wheelchair: No", "state": "CAUTION" }
+      ]
+    },
+    {
+      "id": "weather-general",
+      "area": "WEATHER",
+      "sub_key": "WN",
+      "state": "OPEN",
+      "source_name": "Meteocat · Pla Alfa",
+      "source_url": "https://www.meteo.cat/observacions/xema/dades?codi=WN",
+      "verified_at": "2026-12-29T07:00:00Z",
+      "expires_at": "2026-12-31T23:59:00Z",
+      "title_ca": "Temps i Pla Alfa",
+      "title_es": "Tiempo y Plan Alfa",
+      "title_en": "Weather & Fire Risk",
+      "summary_ca": "8 °C a Sant Dimes (918 m), vent suau de 15 km/h. Risc d'incendi Pla Alfa nivell 0.",
+      "summary_es": "8 °C en Sant Dimes (918 m), viento suave de 15 km/h. Riesgo de incendio Plan Alfa nivel 0.",
+      "summary_en": "8 °C at Sant Dimes (918 m), light wind 15 km/h. Fire risk Pla Alfa level 0.",
+      "sub_indicators": [
+        { "label_ca": "8 °C · Vent 15 km/h", "label_es": "8 °C · Viento 15 km/h", "label_en": "8 °C · Wind 15 km/h", "state": "OPEN" },
+        { "label_ca": "Pla Alfa: Nivell 0", "label_es": "Plan Alfa: Nivel 0", "label_en": "Pla Alfa: Level 0", "state": "OPEN" }
+      ]
+    }
+  ]
+}

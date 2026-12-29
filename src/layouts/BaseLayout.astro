@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import { UI, LANGUAGES, getLocalizedPath, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  slug?: string;
+}
+
+const { lang, title, description, slug = '' } = Astro.props;
+const t = UI[lang];
+const metaDesc = description ?? t.metaDesc;
+const canonicalUrl = new URL(getLocalizedPath(lang, slug), Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={metaDesc} />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta name="theme-color" content="#F6F4EF" id="meta-theme-color" />
+    <link rel="canonical" href={canonicalUrl.href} />
+
+    {(['ca', 'es', 'en'] as Lang[]).map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(getLocalizedPath(l, slug), Astro.site).href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(getLocalizedPath('en', slug), Astro.site).href} />
+
+    <!-- Anti-FOUC theme initialization -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('montserratavui-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1419' : '#F6F4EF');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-150">
+    <header class="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
+        <a href={getLocalizedPath(lang)} class="flex items-center gap-2 font-bold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent)]">
+          <span aria-hidden="true" class="text-[var(--accent)]">▲</span>
+          <span>{t.siteName}</span>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <nav aria-label="Language" class="flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-0.5 text-xs font-semibold">
+            {(['ca', 'es', 'en'] as Lang[]).map((l) => (
+              <a
+                href={getLocalizedPath(l, slug)}
+                class={`rounded-md px-2 py-1 transition-colors ${
+                  l === lang
+                    ? 'bg-[var(--bg-surface)] text-[var(--accent)] shadow-xs'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+                aria-current={l === lang ? 'page' : undefined}
+              >
+                {LANGUAGES[l].label}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label={t.toggleTheme}
+            class="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-sm hover:border-[var(--accent)]"
+          >
+            <span id="theme-icon-sun" class="hidden">☀️</span>
+            <span id="theme-icon-moon" class="hidden">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] py-6 text-xs text-[var(--text-secondary)]">
+      <div class="mx-auto max-w-4xl space-y-3 px-4">
+        <p class="leading-relaxed">{t.disclaimer}</p>
+        <nav aria-label="Footer" class="flex flex-wrap gap-4 font-medium">
+          <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)]">{t.nav.home}</a>
+          <a href={getLocalizedPath(lang, 'fonts')} class="hover:text-[var(--accent)]">{t.nav.sources}</a>
+          <a href={getLocalizedPath(lang, 'historic')} class="hover:text-[var(--accent)]">{t.nav.history}</a>
+          <a href={getLocalizedPath(lang, 'avis-legal')} class="hover:text-[var(--accent)]">{t.nav.legal}</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        var sun = document.getElementById('theme-icon-sun');
+        var moon = document.getElementById('theme-icon-moon');
+        var meta = document.getElementById('meta-theme-color');
+
+        function syncIcons(theme) {
+          if (!sun || !moon) return;
+          if (theme === 'dark') {
+            sun.classList.remove('hidden');
+            moon.classList.add('hidden');
+          } else {
+            moon.classList.remove('hidden');
+            sun.classList.add('hidden');
+          }
+          if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1419' : '#F6F4EF');
+        }
+
+        var current = document.documentElement.getAttribute('data-theme') || 'light';
+        syncIcons(current);
+
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('montserratavui-theme', next); } catch (e) {}
+            syncIcons(next);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

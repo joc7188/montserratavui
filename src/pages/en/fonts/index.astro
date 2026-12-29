@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import statusData from '../../../data/status.json';
+---
+
+<BaseLayout lang="en" slug="fonts" title="Official sources & methodology | montserratavui.cat">
+  <article class="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <h1 class="text-2xl font-extrabold">Official sources &amp; methodology</h1>
+    <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+      Every traffic light item has a strict freshness window (TTL). If an official source cannot be verified recently, the system automatically displays <strong>UNCONFIRMED</strong> and never assumes an access is open.
+    </p>
+    <ul class="space-y-3 text-sm">
+      {statusData.items.map((item) => (
+        <li class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <span class="font-semibold">{item.title_en}</span>
+          <a href={item.source_url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+            {item.source_name} ↗
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>

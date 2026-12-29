@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import statusData from '../../data/status.json';
+---
+
+<BaseLayout lang="ca" slug="fonts" title="Fonts oficials i metodologia | montserratavui.cat">
+  <article class="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+    <h1 class="text-2xl font-extrabold">Fonts oficials i metodologia</h1>
+    <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+      Cada dada del semàfor té una finestra de validesa (TTL). Si una font no s'ha pogut verificar recentment, el sistema mostra automàticament <strong>SENSE CONFIRMAR</strong> i mai assumeix que un accés és obert.
+    </p>
+    <ul class="space-y-3 text-sm">
+      {statusData.items.map((item) => (
+        <li class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+          <span class="font-semibold">{item.title_ca}</span>
+          <a href={item.source_url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+            {item.source_name} ↗
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</BaseLayout>
