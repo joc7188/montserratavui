@@ -6,7 +6,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
+const trackingId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
+const isGtm = trackingId.startsWith('GTM-');
 
 const copy = {
   ca: {
@@ -30,9 +31,9 @@ const copy = {
 }[lang];
 ---
 
-{gaId && (
+{trackingId && (
   <>
-    <script is:inline define:vars={{ gaId }}>
+    <script is:inline define:vars={{ trackingId, isGtm }}>
       (function () {
         window.dataLayer = window.dataLayer || [];
         function gtag() { window.dataLayer.push(arguments); }
@@ -50,19 +51,27 @@ const copy = {
           wait_for_update: 500
         });
 
-        function loadGtag() {
-          if (window.__gaLoaded) return;
-          window.__gaLoaded = true;
-          var s = document.createElement('script');
-          s.async = true;
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
-          document.head.appendChild(s);
-          gtag('js', new Date());
-          gtag('config', gaId, { anonymize_ip: true });
+        function loadTracker() {
+          if (window.__analyticsLoaded) return;
+          window.__analyticsLoaded = true;
+          if (isGtm) {
+            window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(trackingId);
+            document.head.appendChild(s);
+          } else {
+            var g = document.createElement('script');
+            g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(trackingId);
+            document.head.appendChild(g);
+            gtag('js', new Date());
+            gtag('config', trackingId, { anonymize_ip: true });
+          }
         }
 
         if (saved === 'granted') {
-          loadGtag();
+          loadTracker();
         }
 
         window.__setGaConsent = function (choice) {
@@ -71,7 +80,7 @@ const copy = {
             analytics_storage: choice === 'granted' ? 'granted' : 'denied'
           });
           if (choice === 'granted') {
-            loadGtag();
+            loadTracker();
           }
           var banner = document.getElementById('ga-consent-banner');
           if (banner) banner.classList.add('hidden');
