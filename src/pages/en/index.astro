@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeDashboard from '../../components/HomeDashboard.astro';
+import HomeJsonLd from '../../components/HomeJsonLd.astro';
 ---
 
 <BaseLayout lang="en" title="Montserrat Today — Live mountain status, access & plans | montserratavui.cat">
+  <HomeJsonLd lang="en" />
   <HomeDashboard lang="en" />
 </BaseLayout>

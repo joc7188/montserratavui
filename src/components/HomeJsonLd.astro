@@ -1,0 +1,143 @@
+---
+import JsonLd from './JsonLd.astro';
+import statusData from '../data/status.json';
+import { getLocalizedPath, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const origin = Astro.site ?? new URL('https://montserratavui.cat');
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const homeUrl = new URL(getLocalizedPath(lang), origin).href;
+const apiUrl = new URL(`${base}/api/v1/status.json`, origin).href;
+const ogImage = new URL(`${base}/images/og-cover.jpg`, origin).href;
+
+const faqsByLang: Record<Lang, Array<{ q: string; a: string }>> = {
+  ca: [
+    {
+      q: 'Puc pujar avui a Montserrat?',
+      a: 'Consulta el semàfor diari de montserratavui.cat: indica l’estat real de senders, escalada, carreteres BP-1121/BP-1103, tren FGC R5, Cremallera, Aeri, temps a Sant Dimes (918 m) i nivell del Pla Alfa. Si falta confirmació oficial recent, sempre es mostra SENSE CONFIRMAR.',
+    },
+    {
+      q: 'És millor pujar a Montserrat amb Cremallera o amb Aeri?',
+      a: 'El Cremallera és 100% accessible per a cadires de rodes i cotxets, arriba al centre del Santuari i disposa d’aparcament gratuït a Monistrol-Vila. L’Aeri fa el trajecte en 5 minuts però no està adaptat per a cadires de rodes i tanca per manteniment de l’11 de gener al 4 de febrer de 2027.',
+    },
+    {
+      q: 'Es pot pujar amb gos a Montserrat?',
+      a: 'Sí. Els gossos viatgen gratis al Cremallera, Funiculars i Aeri amb corretja i morrió, i han d’anar sempre lligats dins del Parc Natural. No poden entrar a la Basílica ni al Museu.',
+    },
+    {
+      q: 'Cal reserva prèvia per visitar la Basílica o l’Escolania?',
+      a: 'Els caps de setmana, festius i dies de màxima afluència cal reserva prèvia per accedir a la Basílica, al Cambril de la Mare de Déu i al cant de l’Escolania (13:00 h de dilluns a divendres lectius) a través d’abadiamontserrat.cat.',
+    },
+  ],
+  es: [
+    {
+      q: '¿Puedo subir hoy a Montserrat?',
+      a: 'Consulta el semáforo diario de montserratavui.cat: muestra el estado real de senderos, escalada, carreteras BP-1121/BP-1103, tren FGC R5, Cremallera, Aeri, tiempo en Sant Dimes (918 m) y nivel del Plan Alfa. Sin confirmación oficial reciente siempre muestra SIN CONFIRMAR.',
+    },
+    {
+      q: '¿Es mejor subir a Montserrat en Cremallera o en Aeri?',
+      a: 'El Cremallera está totalmente adaptado para sillas de ruedas y carritos, llega al centro del Santuario y tiene parking gratuito en Monistrol-Vila. El Aeri sube en 5 minutos pero no está adaptado para sillas de ruedas y cierra por mantenimiento del 11 de enero al 4 de febrero de 2027.',
+    },
+    {
+      q: '¿Se puede subir con perro a Montserrat?',
+      a: 'Sí. Los perros viajan gratis en Cremallera, Funiculares y Aeri con correa y bozal, y deben ir siempre atados en los senderos del Parque Natural. No pueden entrar a la Basílica ni al Museo.',
+    },
+    {
+      q: '¿Hace falta reserva previa para la Basílica o la Escolanía?',
+      a: 'Los fines de semana, festivos y fechas punta es obligatoria la reserva previa para la Basílica, el Camarín de la Virgen y el canto de la Escolanía (13:00 h de lunes a viernes lectivos) en abadiamontserrat.cat.',
+    },
+  ],
+  en: [
+    {
+      q: 'Is Montserrat open today?',
+      a: 'Check the daily traffic light on montserratavui.cat for live status on trails, rock climbing, BP-1121/BP-1103 roads, FGC R5 train, Rack Railway (Cremallera), Aeri Cable Car, Sant Dimes (918 m) weather, and Pla Alfa fire risk. Without recent official confirmation, items always display UNCONFIRMED.',
+    },
+    {
+      q: 'Should I take the Cremallera Rack Railway or the Aeri Cable Car?',
+      a: 'The Cremallera is fully wheelchair and stroller accessible, drops off at the Monastery center, and has free parking at Monistrol-Vila. The Aeri takes 5 minutes but is not wheelchair-accessible and is closed for scheduled maintenance from January 11 to February 4, 2027.',
+    },
+    {
+      q: 'Can I bring a dog to Montserrat?',
+      a: 'Yes. Dogs travel free on the Cremallera, Funiculars, and Aeri with a leash and muzzle, and must remain leashed on all Natural Park trails. Dogs are not allowed inside the Basilica or Museum.',
+    },
+    {
+      q: 'Do I need advance tickets for Montserrat Abbey and the Escolania Choir?',
+      a: 'Advance timed booking is required on weekends, holidays, and peak days for the Basilica, Black Madonna (Cambril), and the Escolania Boys’ Choir (13:00 Mon–Fri during school term) via abadiamontserrat.cat.',
+    },
+  ],
+};
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'montserratavui.cat',
+    url: homeUrl,
+    inLanguage: lang,
+    description:
+      lang === 'ca'
+        ? 'Semàfor diari i guies de referència per pujar avui a Montserrat amb dades verificades.'
+        : lang === 'es'
+          ? 'Semáforo diario y guías de referencia para subir hoy a Montserrat con datos verificados.'
+          : 'Fail-safe daily mountain status dashboard and visitor guides for Montserrat, Catalonia.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'montserratavui.cat',
+    url: new URL(`${base}/`, origin).href,
+    logo: ogImage,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    name: 'Parc Natural de la Muntanya de Montserrat',
+    description:
+      'Iconic serrated conglomerate mountain massif and Benedictine Abbey near Barcelona, Catalonia.',
+    url: homeUrl,
+    image: ogImage,
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 41.5933,
+      longitude: 1.8375,
+    },
+    isAccessibleForFree: true,
+    publicAccess: true,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Montserrat Daily Live Status Feed (montserratavui.cat)',
+    description:
+      'Machine-readable fail-safe status for Montserrat trails, climbing, roads, FGC R5, Cremallera, Aeri, Meteocat Sant Dimes weather, and Pla Alfa fire risk.',
+    url: apiUrl,
+    dateModified: statusData.generated_at,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: apiUrl,
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqsByLang[lang].map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<JsonLd schemas={schemas} />

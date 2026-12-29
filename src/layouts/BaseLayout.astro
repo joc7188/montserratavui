@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import { UI, UX, LANGUAGES, getLocalizedPath, type Lang } from '../i18n/translations';
 
 interface Props {
@@ -32,6 +33,10 @@ const home = getLocalizedPath(lang);
     <link rel="canonical" href={canonicalUrl.href} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="alternate icon" href={`${base}/favicon.ico`} />
+    <link rel="sitemap" type="application/xml" href={`${base}/sitemap.xml`} />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href={`${base}/llms.txt`} />
+    <link rel="alternate" type="text/plain" title="LLMs Full Knowledge Base" href={`${base}/llms-full.txt`} />
+    <link rel="alternate" type="application/json" title="Live Status API" href={`${base}/api/v1/status.json`} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="montserratavui.cat" />
@@ -145,17 +150,28 @@ const home = getLocalizedPath(lang);
             <li><a class="hover:text-[var(--accent)]" href={`${base}/api/v1/status.json`}>{x.footApi}</a></li>
             <li><a class="hover:text-[var(--accent)]" href={`${base}/embed/semafor/`}>{x.footEmbed}</a></li>
             <li><a class="hover:text-[var(--accent)]" href={`${base}/llms.txt`}>{x.footLlms}</a></li>
+            <li><a class="hover:text-[var(--accent)]" href={`${base}/llms-full.txt`}>llms-full.txt</a></li>
+            <li><a class="hover:text-[var(--accent)]" href={`${base}/sitemap.xml`}>sitemap.xml</a></li>
           </ul>
         </nav>
         <nav aria-label={x.footLegal} class="space-y-2">
           <p class="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">{x.footLegal}</p>
           <ul class="space-y-1.5">
             <li><a class="hover:text-[var(--accent)]" href={getLocalizedPath(lang, 'avis-legal')}>{t.nav.legal}</a></li>
+            {import.meta.env.PUBLIC_GA_MEASUREMENT_ID && (
+              <li>
+                <button type="button" onclick="window.__openCookiePrefs && window.__openCookiePrefs()" class="hover:text-[var(--accent)]">
+                  {lang === 'ca' ? 'Preferències de galetes' : lang === 'es' ? 'Preferencias de cookies' : 'Cookie preferences'}
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       </div>
       <p class="mx-auto mt-8 max-w-5xl border-t border-[var(--border-subtle)] px-4 pt-5 text-xs leading-relaxed">{t.disclaimer}</p>
     </footer>
+
+    <AnalyticsConsent lang={lang} />
 
     <script is:inline>
       (function () {

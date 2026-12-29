@@ -1,0 +1,121 @@
+---
+import type { Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '').trim();
+
+const copy = {
+  ca: {
+    text: 'Fem servir Google Analytics per entendre quines guies i dades del semàfor són més útils. Sense anuncis ni seguiment publicitari.',
+    accept: 'Acceptar',
+    reject: 'Rebutjar',
+    aria: 'Preferències d\'analítica',
+  },
+  es: {
+    text: 'Usamos Google Analytics para entender qué guías y datos del semáforo son más útiles. Sin anuncios ni rastreo publicitario.',
+    accept: 'Aceptar',
+    reject: 'Rechazar',
+    aria: 'Preferencias de analítica',
+  },
+  en: {
+    text: 'We use Google Analytics to see which guides and status cards are most helpful. No ads or ad tracking.',
+    accept: 'Accept',
+    reject: 'Decline',
+    aria: 'Analytics preferences',
+  },
+}[lang];
+---
+
+{gaId && (
+  <>
+    <script is:inline define:vars={{ gaId }}>
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = gtag;
+
+        var key = 'montserratavui-ga-consent';
+        var saved = null;
+        try { saved = localStorage.getItem(key); } catch (e) {}
+
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: saved === 'granted' ? 'granted' : 'denied',
+          wait_for_update: 500
+        });
+
+        function loadGtag() {
+          if (window.__gaLoaded) return;
+          window.__gaLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          gtag('config', gaId, { anonymize_ip: true });
+        }
+
+        if (saved === 'granted') {
+          loadGtag();
+        }
+
+        window.__setGaConsent = function (choice) {
+          try { localStorage.setItem(key, choice); } catch (e) {}
+          gtag('consent', 'update', {
+            analytics_storage: choice === 'granted' ? 'granted' : 'denied'
+          });
+          if (choice === 'granted') {
+            loadGtag();
+          }
+          var banner = document.getElementById('ga-consent-banner');
+          if (banner) banner.classList.add('hidden');
+        };
+
+        window.__openCookiePrefs = function () {
+          var banner = document.getElementById('ga-consent-banner');
+          if (banner) banner.classList.remove('hidden');
+        };
+
+        document.addEventListener('DOMContentLoaded', function () {
+          if (!saved) {
+            var banner = document.getElementById('ga-consent-banner');
+            if (banner) banner.classList.remove('hidden');
+          }
+        });
+      })();
+    </script>
+
+    <aside
+      id="ga-consent-banner"
+      role="dialog"
+      aria-label={copy.aria}
+      class="hidden fixed bottom-3 left-3 right-3 z-50 mx-auto max-w-2xl rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-4 shadow-lg backdrop-blur-md"
+    >
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{copy.text}</p>
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onclick="window.__setGaConsent && window.__setGaConsent('denied')"
+            class="min-h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)]"
+          >
+            {copy.reject}
+          </button>
+          <button
+            type="button"
+            onclick="window.__setGaConsent && window.__setGaConsent('granted')"
+            class="min-h-9 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+          >
+            {copy.accept}
+          </button>
+        </div>
+      </div>
+    </aside>
+  </>
+)}
