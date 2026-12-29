@@ -16,12 +16,7 @@ const title = lang === 'ca' ? item.title_ca : lang === 'es' ? item.title_es : it
 const summary = lang === 'ca' ? item.summary_ca : lang === 'es' ? item.summary_es : item.summary_en;
 const locale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'ca-ES';
 
-const badgeStyles: Record<TrafficLight, { bg: string; fg: string; dot: string; icon: string; bar: string }> = {
-  OPEN: { bg: 'bg-[var(--open-bg)]', fg: 'text-[var(--open-fg)]', dot: 'bg-[var(--open-dot)]', icon: '✓', bar: 'var(--open-dot)' },
-  CAUTION: { bg: 'bg-[var(--caution-bg)]', fg: 'text-[var(--caution-fg)]', dot: 'bg-[var(--caution-dot)]', icon: '▲', bar: 'var(--caution-dot)' },
-  CLOSED: { bg: 'bg-[var(--closed-bg)]', fg: 'text-[var(--closed-fg)]', dot: 'bg-[var(--closed-dot)]', icon: '✕', bar: 'var(--closed-dot)' },
-  UNCONFIRMED: { bg: 'bg-[var(--unconf-bg)]', fg: 'text-[var(--unconf-fg)]', dot: 'bg-[var(--unconf-dot)]', icon: '?', bar: 'var(--unconf-dot)' },
-};
+const stateIcon: Record<TrafficLight, string> = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: '?' };
 
 // Crisp 24x24 stroke icons (lucide-style) per domain area
 const icons: Record<string, string> = {
@@ -33,7 +28,6 @@ const icons: Record<string, string> = {
   WEATHER: '<path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 0 9.5z"/><path d="M9 21l1-2M13 21l1-2"/>',
 };
 const iconPath = icons[item.area] ?? icons.WEATHER;
-const style = badgeStyles[displayState];
 const verifiedTime = new Date(item.verified_at).toLocaleTimeString(locale, {
   hour: '2-digit',
   minute: '2-digit',
@@ -47,56 +41,52 @@ const verifiedDate = new Date(item.verified_at).toLocaleDateString(locale, {
 ---
 
 <article
-  class="status-card card card-hover relative flex flex-col justify-between overflow-hidden p-4 pl-5"
+  class="status-card"
   data-status-card
+  data-tone={displayState}
   data-raw-state={item.state}
   data-source-url={item.source_url}
   data-expires-at={item.expires_at}
+  data-override-expires-at={item.manual_override && item.override_expires_at ? item.override_expires_at : undefined}
   data-label-unconfirmed={t.states.UNCONFIRMED}
   data-label-closed={t.states.CLOSED}
+  aria-labelledby={`sc-${item.id}`}
 >
-  <span data-state-bar aria-hidden="true" class="absolute inset-y-0 left-0 w-1.5" style={`background:${style.bar}`}></span>
-  <div class="space-y-3">
-    <div class="flex items-start justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-elevated)] text-[var(--accent)]">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconPath} />
+  <div class="flex flex-1 flex-col gap-4 p-4 pt-5 sm:p-5 sm:pt-6">
+    <header class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="sc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={iconPath} />
         </span>
-        <h3 class="font-bold leading-tight text-[var(--text-primary)]">{title}</h3>
+        <h3 id={`sc-${item.id}`} class="text-[1.05rem] font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">{title}</h3>
       </div>
-      <span
-        data-state-badge
-        class={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${style.bg} ${style.fg}`}
-      >
-        <span aria-hidden="true" data-state-icon>{style.icon}</span>
+      <span data-state-badge class="sc-pill">
+        <span class="sc-dot" aria-hidden="true"></span>
+        <span class="sc-glyph" aria-hidden="true" data-state-icon>{stateIcon[displayState]}</span>
         <span data-state-text>{t.states[displayState]}</span>
       </span>
-    </div>
+    </header>
 
-    <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{summary}</p>
+    <p class="text-sm font-medium leading-relaxed text-[var(--text-primary)] opacity-90">{summary}</p>
 
-    {expired && (
-      <p class="inline-flex items-center gap-1 rounded bg-[var(--unconf-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--unconf-fg)]">
-        ⏱ {t.expiredBadge}
-      </p>
-    )}
-    <p data-expired-note class="hidden items-center gap-1 rounded bg-[var(--unconf-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--unconf-fg)]">
-      ⏱ {t.expiredBadge}
+    <p data-expired-note class="sc-expired" role="note" hidden={!expired}>
+      <span aria-hidden="true">⏱</span>
+      <span>{t.expiredBadge}</span>
     </p>
 
     {item.sub_indicators && item.sub_indicators.length > 0 && (
-      <ul class="space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5 text-xs">
+      <ul class="mt-auto grid gap-2">
         {item.sub_indicators.map((sub) => {
           const subLabel = lang === 'ca' ? sub.label_ca : lang === 'es' ? sub.label_es : sub.label_en;
-          const subState = expired && sub.state !== 'CLOSED' ? 'UNCONFIRMED' : sub.state;
-          const subStyle = badgeStyles[subState];
+          const subState: TrafficLight = expired && sub.state !== 'CLOSED' ? 'UNCONFIRMED' : sub.state;
           return (
-            <li class="flex items-center justify-between gap-2 text-[var(--text-secondary)]" data-sub-indicator data-sub-raw={sub.state}>
-              <span class="flex items-center gap-2">
-                <span data-sub-dot class={`h-2 w-2 rounded-full ${subStyle.dot}`} aria-hidden="true"></span>
-                {subLabel}
+            <li class="sc-row" data-sub-indicator data-sub-raw={sub.state} data-tone={subState}>
+              <span class="min-w-0 text-[.82rem] font-semibold leading-snug text-[var(--text-primary)]">{subLabel}</span>
+              <span class="sc-pill sc-pill--sm">
+                <span class="sc-dot" aria-hidden="true"></span>
+                <span class="sc-glyph" aria-hidden="true" data-sub-icon>{stateIcon[subState]}</span>
+                <span data-sub-text>{t.states[subState]}</span>
               </span>
-              <span data-sub-text class={`font-semibold ${subStyle.fg}`}>{t.states[subState]}</span>
             </li>
           );
         })}
@@ -104,17 +94,14 @@ const verifiedDate = new Date(item.verified_at).toLocaleDateString(locale, {
     )}
   </div>
 
-  <div class="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-secondary)]">
-    <a
-      href={item.source_url}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex min-h-8 items-center gap-1 rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1 font-semibold text-[var(--accent)] hover:underline"
-    >
-      {t.sourceLabel}: {item.source_name} ↗
+  <footer class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-[var(--border-subtle)] bg-[var(--sc-row)] px-4 py-3 sm:px-5">
+    <a href={item.source_url} target="_blank" rel="noopener noreferrer" class="sc-source">
+      <span class="truncate">{UX[lang].officialSource}: {item.source_name}</span>
+      <span aria-hidden="true">↗</span>
     </a>
-    <time datetime={item.verified_at} class="tabular-nums opacity-90">
-      {UX[lang].verified} {verifiedDate} · {verifiedTime}
+    <time datetime={item.verified_at} class="inline-flex items-center gap-1.5 text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      {UX[lang].updatedAt} <span class="text-[var(--text-primary)]">{verifiedTime}</span> · {verifiedDate}
     </time>
-  </div>
+  </footer>
 </article>

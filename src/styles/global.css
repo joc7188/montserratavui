@@ -109,3 +109,140 @@
   .chip:hover { border-color: var(--accent); }
   .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
 }
+
+/* ───────── Semàfor Diari: traffic-light tone system ─────────
+   Any element with [data-tone] gets --tone-* vars. The client TTL fail-safe only
+   flips data-tone="UNCONFIRMED" and every colour (rail, tint, pill, dots) follows. */
+[data-tone="OPEN"]        { --tone-bg: var(--open-bg);    --tone-fg: var(--open-fg);    --tone-dot: var(--open-dot); }
+[data-tone="CAUTION"]     { --tone-bg: var(--caution-bg); --tone-fg: var(--caution-fg); --tone-dot: var(--caution-dot); }
+[data-tone="CLOSED"]      { --tone-bg: var(--closed-bg);  --tone-fg: var(--closed-fg);  --tone-dot: var(--closed-dot); }
+[data-tone="UNCONFIRMED"] { --tone-bg: var(--unconf-bg);  --tone-fg: var(--unconf-fg);  --tone-dot: var(--unconf-dot); }
+
+:root {
+  --sc-surface: #FFFDF9;
+  --sc-row: #F7F4EE;
+  --sc-highlight: inset 0 1px 0 rgb(255 255 255 / .9);
+}
+:root[data-theme="dark"] {
+  --sc-surface: #19222B;
+  --sc-row: #131B23;
+  --sc-highlight: inset 0 1px 0 rgb(255 255 255 / .07);
+}
+
+@layer components {
+  /* Card shell */
+  .status-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.125rem;
+    border: 1px solid var(--border-subtle);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--tone-bg) 85%, transparent) 0, transparent 6.5rem),
+      var(--sc-surface);
+    box-shadow: var(--sc-highlight), var(--shadow-card);
+    transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .status-card::before { /* top state rail */
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--tone-dot);
+  }
+  .status-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--tone-dot) 55%, var(--border-subtle));
+    box-shadow: var(--sc-highlight), var(--shadow-lift);
+  }
+
+  /* Category icon badge */
+  .sc-icon {
+    display: flex; flex-shrink: 0; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; border-radius: .875rem;
+    background: var(--bg-surface);
+    color: var(--tone-fg);
+    border: 1px solid color-mix(in srgb, var(--tone-dot) 35%, var(--border-subtle));
+    box-shadow: 0 1px 2px rgb(0 0 0 / .06);
+  }
+
+  /* Status pill (main + mini) */
+  .sc-pill {
+    display: inline-flex; flex-shrink: 0; align-items: center; gap: .45rem;
+    border-radius: 9999px;
+    padding: .32rem .7rem .32rem .55rem;
+    font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1;
+    white-space: nowrap;
+    background: var(--tone-bg);
+    color: var(--tone-fg);
+    border: 1.5px solid color-mix(in srgb, var(--tone-dot) 60%, transparent);
+  }
+  .sc-pill--sm { padding: .22rem .5rem .22rem .4rem; font-size: .64rem; gap: .35rem; border-width: 1px; }
+  .sc-dot {
+    width: .6rem; height: .6rem; flex-shrink: 0; border-radius: 9999px;
+    background: var(--tone-dot);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone-dot) 28%, transparent), 0 0 10px color-mix(in srgb, var(--tone-dot) 55%, transparent);
+  }
+  .sc-pill--sm .sc-dot { width: .45rem; height: .45rem; box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone-dot) 25%, transparent); }
+  .sc-glyph { font-size: 1.05em; font-weight: 900; line-height: 1; }
+
+  /* Sub-indicator rows */
+  .sc-row {
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+    min-height: 2.5rem;
+    border-radius: .75rem;
+    padding: .4rem .5rem .4rem .75rem;
+    background: var(--sc-row);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--tone-dot);
+  }
+
+  /* Expired callout */
+  .sc-expired {
+    display: flex; align-items: center; gap: .5rem;
+    border-radius: .75rem;
+    padding: .5rem .75rem;
+    font-size: .78rem; font-weight: 700;
+    color: var(--unconf-fg);
+    background: var(--unconf-bg);
+    border: 1px dashed var(--unconf-dot);
+  }
+  .sc-expired[hidden] { display: none; }
+
+  /* Footer source link */
+  .sc-source {
+    display: inline-flex; align-items: center; gap: .35rem;
+    min-height: 2.25rem; max-width: 100%;
+    border-radius: 9999px;
+    padding: .35rem .8rem;
+    font-size: .75rem; font-weight: 700;
+    color: var(--accent);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    transition: border-color .15s, background .15s;
+  }
+  .sc-source:hover { border-color: var(--accent); background: var(--bg-elevated); }
+
+  /* Legend */
+  .sc-legend-item {
+    display: flex; align-items: center; gap: .5rem;
+    border-radius: .875rem;
+    padding: .55rem .6rem .55rem .75rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--tone-dot);
+  }
+  .sc-legend-count {
+    margin-left: auto;
+    min-width: 1.75rem; height: 1.75rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 9999px;
+    font-size: .85rem; font-weight: 800;
+    background: var(--tone-bg); color: var(--tone-fg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-card, .status-card:hover { transition: none; transform: none; }
+}

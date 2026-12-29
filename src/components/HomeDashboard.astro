@@ -3,10 +3,12 @@ import StatusCard from './StatusCard.astro';
 import AbbeyQuickBar from './AbbeyQuickBar.astro';
 import GuidesTeaser from './GuidesTeaser.astro';
 import {
+  computeDisplayState,
   computeGlobalState,
   filterPlansForToday,
   type Plan,
   type StatusItem,
+  type TrafficLight,
 } from '../lib/schema';
 import { UI, UX, type Lang } from '../i18n/translations';
 import statusData from '../data/status.json';
@@ -44,6 +46,10 @@ const diffDot = { easy: 'var(--open-dot)', moderate: 'var(--caution-dot)', hard:
 const tagKeys = ['kids', 'stroller', 'dog', 'rain', 'free'] as const;
 const filterKeys = ['all', 'kids', 'stroller', 'dog', 'rain', 'half_day', 'free'] as const;
 const h1Prefix = lang === 'en' ? 'Montserrat today' : lang === 'es' ? 'Montserrat hoy' : 'Montserrat avui';
+const legendStates = ['OPEN', 'CAUTION', 'CLOSED', 'UNCONFIRMED'] as const;
+const legendIcon = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: '?' } as const;
+const legendCounts = { OPEN: 0, CAUTION: 0, CLOSED: 0, UNCONFIRMED: 0 } as Record<TrafficLight, number>;
+items.forEach((it) => { legendCounts[computeDisplayState(it)]++; });
 ---
 
 <section class="space-y-8">
@@ -98,14 +104,40 @@ const h1Prefix = lang === 'en' ? 'Montserrat today' : lang === 'es' ? 'Montserra
   <AbbeyQuickBar lang={lang} />
 
   <!-- Daily Traffic Light Grid -->
-  <div id="semafor" class="scroll-mt-24 space-y-4">
-    <h2 class="section-title">{t.trafficLightTitle}</h2>
+  <section id="semafor" class="scroll-mt-24 space-y-5" aria-labelledby="semafor-title">
+    <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+      <div class="max-w-2xl space-y-1.5">
+        <h2 id="semafor-title" class="section-title">{t.trafficLightTitle}</h2>
+        <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{x.semaforLead}</p>
+      </div>
+      <p class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+        <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+        {x.updatedAt} {updated} · {items.length} {x.zonesLabel}
+      </p>
+    </div>
+
+    <ul aria-label={x.legendLabel} class="grid grid-cols-2 gap-2 lg:grid-cols-4">
+      {legendStates.map((s) => (
+        <li class="sc-legend-item" data-tone={s}>
+          <span class="min-w-0 leading-tight">
+            <span class="flex items-center gap-1.5 text-[.72rem] font-extrabold uppercase tracking-wide text-[var(--tone-fg)]">
+              <span class="sc-dot" aria-hidden="true"></span>
+              <span class="sc-glyph" aria-hidden="true">{legendIcon[s]}</span>
+              <span class="text-[var(--text-primary)]">{t.states[s]}</span>
+            </span>
+            <span class="mt-0.5 block text-[.7rem] text-[var(--text-secondary)]">{x.legendHints[s]}</span>
+          </span>
+          <span class="sc-legend-count tabular-nums" data-legend-count={s}>{legendCounts[s]}</span>
+        </li>
+      ))}
+    </ul>
+
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       {items.map((item) => (
         <StatusCard item={item} lang={lang} />
       ))}
     </div>
-  </div>
+  </section>
 
   <!-- Today's Plan with Interactive Filters -->
   <div id="plans" class="scroll-mt-24 space-y-4">
@@ -179,35 +211,43 @@ const h1Prefix = lang === 'en' ? 'Montserrat today' : lang === 'es' ? 'Montserra
 <!-- Lightweight client island (~2KB): live TTL fail-safe + plan filter + share -->
 <script is:inline>
   (function () {
-    // 1. Live client-side TTL fail-safe check
+    // 1. Live client-side TTL fail-safe check (mirrors computeDisplayState):
+    //    expired or non-HTTPS source and not CLOSED -> UNCONFIRMED. Colours follow data-tone via CSS.
     var now = Date.now();
-    document.querySelectorAll('[data-status-card]').forEach(function (card) {
+    var cards = document.querySelectorAll('[data-status-card]');
+    cards.forEach(function (card) {
       var expiresAt = card.getAttribute('data-expires-at');
       var rawState = card.getAttribute('data-raw-state');
       var sourceUrl = card.getAttribute('data-source-url') || '';
       if (!expiresAt) return;
-      var expired = now > new Date(expiresAt).getTime() || !sourceUrl.startsWith('https://');
+      var expiresMs = new Date(expiresAt).getTime();
+      var overrideAt = card.getAttribute('data-override-expires-at');
+      var overrideExpired = !!overrideAt && now > new Date(overrideAt).getTime();
+      var expired = isNaN(expiresMs) || now > expiresMs || overrideExpired || sourceUrl.indexOf('https://') !== 0;
       if (expired && rawState !== 'CLOSED') {
-        var badge = card.querySelector('[data-state-badge]');
+        var label = card.getAttribute('data-label-unconfirmed') || 'UNCONFIRMED';
+        card.setAttribute('data-tone', 'UNCONFIRMED');
         var icon = card.querySelector('[data-state-icon]');
         var text = card.querySelector('[data-state-text]');
-        if (badge && icon && text) {
-          badge.className = 'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold bg-[var(--unconf-bg)] text-[var(--unconf-fg)]';
-          icon.textContent = '?';
-          text.textContent = card.getAttribute('data-label-unconfirmed') || 'UNCONFIRMED';
-        }
-        var bar = card.querySelector('[data-state-bar]');
-        if (bar) bar.style.background = 'var(--unconf-dot)';
+        if (icon) icon.textContent = '?';
+        if (text) text.textContent = label;
         var note = card.querySelector('[data-expired-note]');
-        if (note) { note.classList.remove('hidden'); note.classList.add('inline-flex'); }
+        if (note) note.hidden = false;
         card.querySelectorAll('[data-sub-indicator]').forEach(function (li) {
           if (li.getAttribute('data-sub-raw') === 'CLOSED') return;
+          li.setAttribute('data-tone', 'UNCONFIRMED');
           var st = li.querySelector('[data-sub-text]');
-          var dot = li.querySelector('[data-sub-dot]');
-          if (st) { st.textContent = card.getAttribute('data-label-unconfirmed') || 'UNCONFIRMED'; st.className = 'font-semibold text-[var(--unconf-fg)]'; }
-          if (dot) dot.className = 'h-2 w-2 rounded-full bg-[var(--unconf-dot)]';
+          var si = li.querySelector('[data-sub-icon]');
+          if (st) st.textContent = label;
+          if (si) si.textContent = '?';
         });
       }
+    });
+    // Refresh legend counts from the (possibly downgraded) card tones
+    var counts = { OPEN: 0, CAUTION: 0, CLOSED: 0, UNCONFIRMED: 0 };
+    cards.forEach(function (c) { var tn = c.getAttribute('data-tone'); if (tn in counts) counts[tn]++; });
+    document.querySelectorAll('[data-legend-count]').forEach(function (el) {
+      el.textContent = String(counts[el.getAttribute('data-legend-count')] || 0);
     });
 
     // 2. Plan tag filtering
