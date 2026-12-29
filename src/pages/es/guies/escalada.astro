@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getLocalizedPath } from '../../../i18n/translations';
+
+const lang = 'es';
+const homeUrl = getLocalizedPath(lang, '/');
+---
+
+<BaseLayout
+  title="Escalada en Montserrat: regulación, nidificación y seguridad | montserratavui.cat"
+  description="Guía práctica para escalar en Montserrat: zonas reguladas por nidificación, Pla Alfa, roca conglomerada y fuentes oficiales del Patronat."
+  lang={lang}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <nav class="mb-6 text-sm text-slate-500 dark:text-slate-400">
+      <a href={homeUrl} class="hover:underline">Inicio</a> · <span>Guías</span> · <span class="text-slate-800 dark:text-slate-200">Escalada</span>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      Escalada en Montserrat: regulación y buenas prácticas
+    </h1>
+    <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+      Montserrat es uno de los macizos de escalada en conglomerado más emblemáticos de Europa, pero su conservación exige respetar las regulaciones temporales de nidificación y las restricciones por riesgo de incendio.
+    </p>
+
+    <section class="mt-8 space-y-4 text-slate-700 dark:text-slate-300">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Regulación por nidificación de aves</h2>
+      <p>
+        Cada año, entre enero y julio (según el sector), el Parque Natural de la Montaña de Montserrat restringe la escalada en determinadas agujas y paredes para proteger especies sensibles como el halcón peregrino o el águila perdicera.
+      </p>
+      <p>
+        Antes de elegir vía, consulta siempre el mapa oficial de regulaciones del Patronat y recuerda que si una fuente oficial no confirma la apertura de un sector, nuestro semáforo lo mantiene en <strong>Sin confirmar</strong>.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-4">2. Pla Alfa y acceso al Parque Natural</h2>
+      <p>
+        Con <strong>Pla Alfa Nivel 3 o 4</strong> se activan restricciones de acceso y actividades en el medio natural. Nuestro monitor consulta automáticamente el servicio oficial de Interior para alertarte en tiempo real.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-4">3. Consejos para el conglomerado montserratino</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Comprueba siempre la calidad de la roca y de los anclajes, especialmente en vías clásicas.</li>
+        <li>Lleva casco obligatorio y respeta los senderos de aproximación señalizados para evitar la erosión.</li>
+        <li>En días de viento fuerte o lluvia reciente, evita paredes expuestas y vías con roca húmeda.</li>
+      </ul>
+    </section>
+
+    <div class="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900/60">
+      <a href={homeUrl} class="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
+        ← Volver al Semáforo Diario de Montserrat
+      </a>
+    </div>
+  </article>
+</BaseLayout>

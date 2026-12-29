@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getLocalizedPath } from '../../../i18n/translations';
+
+const lang = 'en';
+const homeUrl = getLocalizedPath(lang, '/');
+---
+
+<BaseLayout
+  title="Climbing in Montserrat: regulations, nesting & safety | montserratavui.cat"
+  description="Practical guide for rock climbing in Montserrat: seasonal bird-nesting closures, Pla Alfa fire restrictions, conglomerate rock, and official Patronat sources."
+  lang={lang}
+>
+  <article class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <nav class="mb-6 text-sm text-slate-500 dark:text-slate-400">
+      <a href={homeUrl} class="hover:underline">Home</a> · <span>Guides</span> · <span class="text-slate-800 dark:text-slate-200">Climbing</span>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      Climbing in Montserrat: regulations and best practices
+    </h1>
+    <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+      Montserrat is one of Europe’s most iconic conglomerate climbing areas, and preserving it requires respecting seasonal bird-nesting closures and wildfire access restrictions.
+    </p>
+
+    <section class="mt-8 space-y-4 text-slate-700 dark:text-slate-300">
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white">1. Seasonal bird-nesting closures</h2>
+      <p>
+        Every year between January and July (depending on the crag), the Natural Park of Montserrat restricts climbing on specific spires and walls to protect sensitive species such as the peregrine falcon and Bonelli’s eagle.
+      </p>
+      <p>
+        Before choosing a route, always check the official Patronat regulation map. If an official source does not confirm a sector is open, our traffic light keeps it as <strong>Unconfirmed</strong>.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-4">2. Pla Alfa wildfire risk & park access</h2>
+      <p>
+        Under <strong>Pla Alfa Level 3 or 4</strong>, access and outdoor activities in the Natural Park are restricted. Our monitor automatically queries the official Interior service to alert you in real time.
+      </p>
+
+      <h2 class="text-xl font-bold text-slate-900 dark:text-white pt-4">3. Tips for Montserrat conglomerate</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Always check rock quality and fixed gear, especially on classic multi-pitch routes.</li>
+        <li>Wear a helmet and stick to marked approach trails to prevent erosion.</li>
+        <li>On high-wind days or after recent rain, avoid exposed walls and damp conglomerate.</li>
+      </ul>
+    </section>
+
+    <div class="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900/60">
+      <a href={homeUrl} class="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
+        ← Back to Montserrat Daily Traffic Light
+      </a>
+    </div>
+  </article>
+</BaseLayout>
