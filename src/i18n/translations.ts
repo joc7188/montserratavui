@@ -7,12 +7,13 @@ export const LANGUAGES: Record<Lang, { label: string; name: string; prefix: stri
 };
 
 export function getLocalizedPath(lang: Lang, slug: string = ''): string {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
   const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
   const prefix = LANGUAGES[lang].prefix;
   if (!cleanSlug) {
-    return prefix ? `${prefix}/` : '/';
+    return `${base}${prefix}/`;
   }
-  return prefix ? `${prefix}/${cleanSlug}/` : `/${cleanSlug}/`;
+  return `${base}${prefix}/${cleanSlug}/`;
 }
 
 export const UI = {
