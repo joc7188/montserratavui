@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LiveStatusBanner from '../../../../components/LiveStatusBanner.astro';
+import JsonLd from '../../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../../i18n/translations';
+
+const lang = 'es';
+const slug = 'guies/abadia-escolania';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const title = 'Abadía de Montserrat, Moreneta y Escolanía: horarios y reservas | montserratavui.cat';
+const description =
+  'Horarios de la Basílica, acceso al Camarín de la Moreneta, canto de la Escolanía a las 13:00 (lun–vie), normas de reserva en fines de semana y festivos, accesibilidad y enlaces oficiales.';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Abadía y Escolanía', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Abadía de Montserrat, Camarín de la Moreneta y Escolanía: horarios y entradas',
+    description,
+    inLanguage: 'es',
+    dateModified: '2026-12-29',
+    author: { '@type': 'Organization', name: 'montserratavui.cat' },
+    publisher: { '@type': 'Organization', name: 'montserratavui.cat' },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Cómo visitar la Basílica, la Moreneta y escuchar la Escolanía',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Reserva hora previa si vienes en fin de semana o festivo',
+        text: 'Adquiere o reserva la franja horaria para la Basílica y el Camarín de la Moreneta en la web oficial antes de subir.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Planifica la llegada para las 13:00 (lun–vie)',
+        text: 'La Escolanía canta la Salve y el Virolai a las 13:00 de lunes a viernes en periodo escolar. Llega 30–45 minutos antes.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Revisa el calendario escolar y normas de acceso',
+        text: 'Recuerda vestir con respeto (hombros cubiertos) y que no se admiten perros dentro de la Basílica ni del Museo.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿A qué hora canta la Escolanía de Montserrat?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Canta la Salve Regina y el Virolai a las 13:00 de lunes a viernes durante el calendario escolar (y Vísperas a las 18:45). No canta al mediodía los sábados ni durante las vacaciones escolares.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Hay que reservar entrada para ver la Moreneta (Camarín) y la Basílica?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Sí, en fines de semana, festivos y temporada alta es necesaria reserva previa con franja horaria a través de abadiamontserrat.cat.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Son accesibles la Basílica y el Camarín para sillas de ruedas?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Sí, existe itinerario adaptado y ascensor para acceder al Camarín. Solicita indicaciones al personal de entrada.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout lang={lang} slug={slug} title={title} description={description}>
+  <JsonLd schemas={schemas} />
+
+  <article class="space-y-6">
+    <nav aria-label="Migas de pan" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Inicio</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Abadía y Escolanía</span>
+    </nav>
+
+    <LiveStatusBanner areas={['MONASTERY', 'CREMALLERA', 'AERI', 'ROADS']} lang={lang} />
+
+    <header class="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
+      <img
+        src={`${base}/images/plan-abadia.webp`}
+        alt="Patio de piedra y fachada de la Abadía de Montserrat"
+        width="900"
+        height="600"
+        class="h-52 w-full object-cover sm:h-64"
+      />
+      <div class="space-y-3 p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Guía cultural</p>
+        <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Abadía de Montserrat, la Moreneta y la Escolanía: horarios y reservas
+        </h1>
+        <div class="rounded-xl border-l-4 border-[var(--accent)] bg-[var(--bg-elevated)]/60 p-4 text-sm leading-relaxed">
+          <strong>Respuesta rápida:</strong> La <strong>Escolanía</strong> canta a las <strong>13:00 de lunes a viernes</strong> (en periodo escolar). En <strong>fines de semana, festivos y días punta</strong> es imprescindible reservar entrada con franja horaria para la Basílica y el Camarín de la Moreneta en <a href="https://abadiamontserrat.cat/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] underline">abadiamontserrat.cat</a>.
+        </div>
+      </div>
+    </header>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Horarios y normativa de reserva</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Espacio / Actividad</th>
+              <th class="py-2.5 pr-4">Horario habitual</th>
+              <th class="py-2.5">Reserva previa</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Basílica de Montserrat</td>
+              <td class="py-2.5 pr-4 tabular-nums">07:30 – 20:00</td>
+              <td class="py-2.5">Obligatoria en fines de semana, festivos y fechas punta</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Camarín (La Moreneta)</td>
+              <td class="py-2.5 pr-4 tabular-nums">08:00 – 10:30 · 12:00 – 18:15</td>
+              <td class="py-2.5 font-semibold text-[var(--caution-fg)]">Franja horaria recomendada / obligatoria en fin de semana</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Escolanía (Salve y Virolai)</td>
+              <td class="py-2.5 pr-4 tabular-nums">13:00 (lun–vie, curso escolar)</td>
+              <td class="py-2.5">Incluye reserva de acceso a la Basílica</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Museo de Montserrat</td>
+              <td class="py-2.5 pr-4 tabular-nums">10:00 – 17:45</td>
+              <td class="py-2.5">Entrada independiente (incluida en Tot Montserrat)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Accesibilidad, perros y consejos prácticos</h2>
+      <ul class="grid gap-3 text-sm sm:grid-cols-2">
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Movilidad reducida (PMR) y carritos</p>
+          <p class="mt-1 text-[var(--text-secondary)]">La plaza, la Basílica y el Museo son accesibles. Hay ascensor para el Camarín de la Moreneta: avisa al personal de entrada.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Perros</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Pueden pasear por los exteriores del recinto siempre atados, pero <strong>no pueden entrar</strong> en la Basílica, el Camarín ni el Museo (salvo perros de asistencia).</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Plan B si no quedan entradas o la Escolanía está de vacaciones</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        Si las franjas del Camarín o la Escolanía están agotadas, disfruta de la plaza de Santa Maria, sube caminando hasta la <strong>Creu de Sant Miquel</strong> (30 min llanos con vistas espectaculares) o pasea por el <strong>Camí dels Degotalls</strong>.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Enlaces oficiales de reserva</h2>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="https://tickets.montserratvisita.com/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Entradas oficiales Abadía y Moreneta ↗</a>
+        <a href="https://www.escolania.cat/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Calendario de la Escolanía ↗</a>
+        <a href="https://abadiamontserrat.cat/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Abadía de Montserrat ↗</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

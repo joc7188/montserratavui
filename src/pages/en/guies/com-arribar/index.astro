@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LiveStatusBanner from '../../../../components/LiveStatusBanner.astro';
+import JsonLd from '../../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../../i18n/translations';
+
+const lang = 'en';
+const slug = 'guies/com-arribar';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const title = 'How to Get to Montserrat Today: R5 Train, Rack Railway, Cable Car & Parking | montserratavui.cat';
+const description =
+  'Practical guide to reaching Montserrat from Barcelona: FGC R5 train from Pl. Espanya, Rack Railway (Cremallera) vs Cable Car (Aeri), BP-1121/BP-1103 roads, free Monistrol-Vila parking, Can Maçana, and Plan B.';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'How to get to Montserrat', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'How to get to Montserrat: R5 train, Rack Railway, Cable Car & parking',
+    description,
+    inLanguage: 'en',
+    dateModified: '2026-12-29',
+    author: { '@type': 'Organization', name: 'montserratavui.cat' },
+    publisher: { '@type': 'Organization', name: 'montserratavui.cat' },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to reach Montserrat without queues or surprises',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Check the live access traffic light',
+        text: 'Verify BP-1121/BP-1103 roads, Rack Railway, Aeri cable car, and parking status before leaving.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Take the FGC R5 train or drive to Monistrol-Vila',
+        text: 'From Barcelona Pl. Espanya take the R5 line towards Manresa. If driving, park for free at Monistrol-Vila to skip monastery road queues.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Ride up via Rack Railway or Aeri Cable Car',
+        text: 'The Rack Railway takes 15 min and is wheelchair/stroller accessible. The Aeri takes 5 min but is not wheelchair-accessible.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Should I take the Rack Railway (Cremallera) or the Cable Car (Aeri)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The Rack Railway is best for families with strollers, wheelchair users (100% accessible), and drivers parking for free at Monistrol-Vila. The Aeri cable car is faster (5 min) but is not wheelchair-accessible and has scheduled maintenance from Jan 11 to Feb 4, 2027.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Where can I park for free at Montserrat?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Monistrol-Vila Rack Railway station has a free 1,000-space car park. The Monastery car park is paid and fills up early, while Can Maçana (~100 spaces, €6) is closed from Dec 22, 2026 to Jan 10, 2027.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are dogs allowed on the Rack Railway and Aeri Cable Car?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, dogs travel free on both the Rack Railway and the Aeri cable car provided they are on a leash and wearing a muzzle.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout lang={lang} slug={slug} title={title} description={description}>
+  <JsonLd schemas={schemas} />
+
+  <article class="space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Home</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">How to get there</span>
+    </nav>
+
+    <LiveStatusBanner areas={['ROADS', 'PARKINGS', 'FGC_R5', 'CREMALLERA', 'AERI']} lang={lang} />
+
+    <header class="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
+      <img
+        src={`${base}/images/plan-cremallera.webp`}
+        alt="Montserrat Rack Railway ascending toward the monastery"
+        width="900"
+        height="600"
+        class="h-52 w-full object-cover sm:h-64"
+      />
+      <div class="space-y-3 p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Access Guide</p>
+        <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          How to Get to Montserrat: R5 Train, Rack Railway, Cable Car & Parking
+        </h1>
+        <div class="rounded-xl border-l-4 border-[var(--accent)] bg-[var(--bg-elevated)]/60 p-4 text-sm leading-relaxed">
+          <strong>Quick answer:</strong> The easiest, queue-free way from Barcelona is the <strong>FGC R5 train</strong> from Plaça Espanya to Monistrol de Montserrat, then the <strong>Rack Railway (Cremallera)</strong>. If driving, park <strong>for free at Monistrol-Vila</strong> and ride the Rack Railway up to avoid BP-1121 roadworks and the paid Monastery car park.
+        </div>
+      </div>
+    </header>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">1. By Train from Barcelona (FGC R5)</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        The <strong>R5 line (Barcelona – Manresa)</strong> departs hourly (more often at peak times) from <strong>Plaça Espanya</strong>. Journey time is roughly <strong>1 hour</strong> to the base of the mountain.
+      </p>
+      <ul class="grid gap-3 text-sm sm:grid-cols-2">
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold text-[var(--text-primary)]">Aeri de Montserrat Stop</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Get off here for the Cable Car (Aeri). Direct platform connection.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold text-[var(--text-primary)]">Monistrol de Montserrat Stop</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Get off here for the <strong>Rack Railway</strong>. Best choice for strollers and wheelchairs.</p>
+        </li>
+      </ul>
+      <p class="text-xs text-[var(--text-secondary)]">
+        Tip: <strong>TransMontserrat</strong> and <strong>Tot Montserrat</strong> combined tickets bundle metro, FGC R5, Rack Railway/Aeri, and funiculars.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">2. Rack Railway (Cremallera) vs Cable Car (Aeri)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Feature</th>
+              <th class="py-2.5 pr-4">Rack Railway (Cremallera)</th>
+              <th class="py-2.5">Aeri Cable Car</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Travel time</td>
+              <td class="py-2.5 pr-4">15 minutes</td>
+              <td class="py-2.5">5 minutes</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Wheelchair & stroller access</td>
+              <td class="py-2.5 pr-4 font-semibold text-[var(--open-fg)]">Yes, 100% accessible</td>
+              <td class="py-2.5 font-semibold text-[var(--closed-fg)]">Not wheelchair-accessible</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Dogs</td>
+              <td class="py-2.5 pr-4">Free (leash & muzzle required)</td>
+              <td class="py-2.5">Free (leash & muzzle required)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Dedicated parking</td>
+              <td class="py-2.5 pr-4">Monistrol-Vila (free, 1,000+ spaces)</td>
+              <td class="py-2.5">Aeri station on C-55 (limited spaces)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Scheduled closures</td>
+              <td class="py-2.5 pr-4">Year-round service</td>
+              <td class="py-2.5 font-semibold text-[var(--caution-fg)]">Maintenance closure: Jan 11 – Feb 4, 2027</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">3. By Car & Parking (BP-1121 / BP-1103)</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        Road access is via <strong>BP-1121</strong> (from Monistrol de Montserrat) or <strong>BP-1103</strong> (from El Bruc / Can Maçana). Slope stabilization works are underway in 2026–2027 with occasional alternating traffic.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Car Park</th>
+              <th class="py-2.5 pr-4">Fee</th>
+              <th class="py-2.5">Capacity & notes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Monistrol-Vila (Rack Railway)</td>
+              <td class="py-2.5 pr-4 font-semibold text-[var(--open-fg)]">Free</td>
+              <td class="py-2.5">~1,000 spaces. Best option to avoid mountain queues.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Monastery (upper car park)</td>
+              <td class="py-2.5 pr-4">Paid (~€6.50–€7)</td>
+              <td class="py-2.5">Limited capacity; often full before 10:30 on weekends.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Can Maçana (west trailhead)</td>
+              <td class="py-2.5 pr-4">€6 (regulated days)</td>
+              <td class="py-2.5 font-semibold text-[var(--closed-fg)]">~100 spaces. Closed Dec 22, 2026 – Jan 10, 2027.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Plan B if there are queues, high winds, or closures</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        If the Aeri cable car is stopped due to wind or annual maintenance (Jan 11 – Feb 4, 2027), or if the Monastery car park is full, head to <strong>Monistrol-Vila</strong>: parking is free and the Rack Railway handles higher passenger volume reliably.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Frequently Asked Questions</h2>
+      <dl class="space-y-3 text-sm">
+        <div class="border-b border-[var(--border-subtle)] pb-3">
+          <dt class="font-bold">Is Montserrat accessible with a wheelchair or stroller?</dt>
+          <dd class="mt-1 text-[var(--text-secondary)]">Yes, via the FGC R5 train and the Rack Railway (100% step-free). The Aeri cable car is not wheelchair-accessible.</dd>
+        </div>
+        <div class="border-b border-[var(--border-subtle)] pb-3">
+          <dt class="font-bold">When is Can Maçana closed?</dt>
+          <dd class="mt-1 text-[var(--text-secondary)]">From December 22, 2026 to January 10, 2027 the Can Maçana car park is closed.</dd>
+        </div>
+        <div>
+          <dt class="font-bold">Official sources</dt>
+          <dd class="mt-1 flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="https://dadesobertes.fgc.cat/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">FGC Open Data ↗</a>
+            <a href="https://aeridemontserrat.com/en/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Aeri de Montserrat ↗</a>
+            <a href="https://transit.gencat.cat/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Servei Català de Trànsit ↗</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </article>
+</BaseLayout>

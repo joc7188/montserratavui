@@ -1,16 +1,84 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../i18n/translations';
+
+const lang = 'ca';
+const slug = 'historic';
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inici', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Històric d\'incidències', item: pageUrl },
+  ],
+};
 ---
 
-<BaseLayout lang="ca" slug="historic" title="Històric d'incidències | montserratavui.cat">
-  <article class="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-    <h1 class="text-2xl font-extrabold">Històric d'incidències</h1>
-    <p class="text-sm text-[var(--text-secondary)]">Registre públic de talls i restriccions recents a Montserrat (dades de referència 2026–2027).</p>
-    <ul class="space-y-3 text-sm">
-      <li class="border-b border-[var(--border-subtle)] pb-2"><strong>Gen–Feb 2027 (programat):</strong> Parada anual de manteniment de l'Aeri de Montserrat (11/01 al 04/02/2027).</li>
-      <li class="border-b border-[var(--border-subtle)] pb-2"><strong>Tardor 2026–Primavera 2027:</strong> Obres de reforç de 12 talussos a les carreteres BP-1121 i BP-1103.</li>
-      <li class="border-b border-[var(--border-subtle)] pb-2"><strong>Juliol 2026:</strong> Pla Alfa nivell 4 per risc extrem d'incendi; accés limitat al recinte del monestir.</li>
-      <li><strong>Abril 2026:</strong> Clausura de 5 vies d'escalada al sector Columpi.</li>
-    </ul>
+<BaseLayout
+  lang={lang}
+  slug={slug}
+  title="Històric d'incidències i tancaments a Montserrat | montserratavui.cat"
+  description="Registre públic de talls, obres i restriccions recents i programades a Montserrat (2026–2027)."
+>
+  <JsonLd schemas={breadcrumbSchema} />
+
+  <article class="space-y-6">
+    <nav aria-label="Fil d'Ariadna" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Inici</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Històric</span>
+    </nav>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-5">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Registre públic</p>
+        <h1 class="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Històric d'incidències i tancaments</h1>
+        <p class="mt-2 text-sm text-[var(--text-secondary)]">
+          Cronologia de talls programats, obres viàries i restriccions recents a Montserrat (2026–2027).
+        </p>
+      </div>
+
+      <ul class="space-y-3 text-sm">
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold">11 gen – 4 feb 2027 (Programat)</span>
+            <span class="rounded-full bg-[var(--caution-bg)] px-2.5 py-0.5 text-xs font-bold text-[var(--caution-fg)]">Aeri</span>
+          </div>
+          <p class="mt-1.5 text-[var(--text-secondary)]">Parada anual de manteniment de l'Aeri de Montserrat. Alternativa operativa: Cremallera de Montserrat des de Monistrol-Vila.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold">22 des 2026 – 10 gen 2027 (Actiu)</span>
+            <span class="rounded-full bg-[var(--closed-bg)] px-2.5 py-0.5 text-xs font-bold text-[var(--closed-fg)]">Pàrquing</span>
+          </div>
+          <p class="mt-1.5 text-[var(--text-secondary)]">Tancament temporal de l'aparcament de Can Maçana (cara oest, ~100 places).</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold">Tardor 2026 – Primavera 2027</span>
+            <span class="rounded-full bg-[var(--caution-bg)] px-2.5 py-0.5 text-xs font-bold text-[var(--caution-fg)]">Carreteres</span>
+          </div>
+          <p class="mt-1.5 text-[var(--text-secondary)]">Obres de consolidació de 12 talussos a les carreteres BP-1121 i BP-1103 amb passos alternatius puntuals.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold">Juliol 2026</span>
+            <span class="rounded-full bg-[var(--closed-bg)] px-2.5 py-0.5 text-xs font-bold text-[var(--closed-fg)]">Pla Alfa 4</span>
+          </div>
+          <p class="mt-1.5 text-[var(--text-secondary)]">Activació de Pla Alfa nivell 4 per risc extrem d'incendi; accés als senders tancat i visita limitada al recinte del monestir.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold">Abril 2026</span>
+            <span class="rounded-full bg-[var(--caution-bg)] px-2.5 py-0.5 text-xs font-bold text-[var(--caution-fg)]">Escalada</span>
+          </div>
+          <p class="mt-1.5 text-[var(--text-secondary)]">Clausura de 5 vies d'escalada al sector Columpi i regulacions estacionals de nidificació.</p>
+        </li>
+      </ul>
+    </section>
   </article>
 </BaseLayout>

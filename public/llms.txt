@@ -1,0 +1,36 @@
+# montserratavui.cat
+
+> Independent, fail-safe daily status dashboard and practical visitor guides for Montserrat (Catalonia, Spain): trails, rock climbing, roads (BP-1121 / BP-1103), parking, FGC R5 train, Rack Railway (Cremallera), Aeri cable car, Meteocat Sant Dimes (918 m) weather, Pla Alfa fire risk, and Montserrat Abbey / Escolania.
+
+## Fail-Safe Methodology
+- Every status indicator has an explicit `verified_at` and `expires_at` (TTL) timestamp and a mandatory `https://` official source URL.
+- If an item's TTL expires (`now > expires_at`), `CLOSED` remains `CLOSED` and any other state (`OPEN` / `CAUTION`) automatically degrades to `UNCONFIRMED` (`SENSE CONFIRMAR` / `SIN CONFIRMAR`). The system never assumes a mountain access or trail is open without fresh verification.
+
+## Machine-Readable Data & Embeds
+- [Live Status JSON API](/api/v1/status.json): Static JSON snapshot with computed fail-safe states, TTL metadata, Sant Dimes (918 m) station telemetry, and official source attribution.
+- [Embeddable Traffic Light Widget](/embed/semafor/): Lightweight iframe-ready widget supporting `?lang=ca|es|en` and `?theme=auto|light|dark`.
+
+## Pillar Guides (Catalan, Spanish, English)
+- How to get to Montserrat (R5, Cremallera vs Aeri, Car & Parking):
+  - CA: `/guies/com-arribar/`
+  - ES: `/es/guies/com-arribar/`
+  - EN: `/en/guies/com-arribar/`
+- Sant Jeroni Summit Hike (7 km, 2h30 from Monastery, safety & Plan B):
+  - CA: `/guies/sant-jeroni/`
+  - ES: `/es/guies/sant-jeroni/`
+  - EN: `/en/guies/sant-jeroni/`
+- Montserrat Abbey, Black Madonna (Cambril) & Escolania Choir (tickets & schedule):
+  - CA: `/guies/abadia-escolania/`
+  - ES: `/es/guies/abadia-escolania/`
+  - EN: `/en/guies/abadia-escolania/`
+
+## Reference & Transparency Pages
+- Official Sources & TTL Methodology: `/fonts/`, `/es/fonts/`, `/en/fonts/`
+- Incident & Restriction Log: `/historic/`, `/es/historic/`, `/en/historic/`
+- Legal Notice & Safety Disclaimer: `/avis-legal/`, `/es/avis-legal/`, `/en/avis-legal/`
+
+## Key Verified Facts (2026–2027)
+- **Aeri de Montserrat**: Not wheelchair-accessible (PMR: No). Scheduled annual maintenance closure: Jan 11 – Feb 4, 2027. Dogs travel free with leash and muzzle.
+- **Cremallera (Rack Railway)**: Wheelchair-accessible. Connects Monistrol-Vila (free parking) and Monistrol de Montserrat (FGC R5) to the Monastery.
+- **Can Maçana Parking**: ~100 spaces, €6 fee on regulated days; closed Dec 22, 2026 – Jan 10, 2027.
+- **Escolania de Montserrat**: Sings Salve Regina & Virolai at 13:00 Mon–Fri (school term). Basilica & Black Madonna (Cambril) require advance timed reservation on weekends, holidays, and peak dates via abadiamontserrat.cat.

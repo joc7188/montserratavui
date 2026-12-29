@@ -1,0 +1,230 @@
+---
+import '../../../styles/global.css';
+import statusData from '../../../data/status.json';
+import { computeDisplayState, computeGlobalState, type StatusItem, type TrafficLight } from '../../../lib/schema';
+import { UI } from '../../../i18n/translations';
+
+const items = statusData.items as StatusItem[];
+const evaluated = items.map((item) => ({
+  item,
+  state: computeDisplayState(item),
+}));
+const globalState = computeGlobalState(items);
+
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const homeCa = `${base}/`;
+
+const stateColors: Record<TrafficLight, { bg: string; fg: string; dot: string }> = {
+  OPEN: { bg: 'var(--open-bg)', fg: 'var(--open-fg)', dot: 'var(--open-dot)' },
+  CAUTION: { bg: 'var(--caution-bg)', fg: 'var(--caution-fg)', dot: 'var(--caution-dot)' },
+  CLOSED: { bg: 'var(--closed-bg)', fg: 'var(--closed-fg)', dot: 'var(--closed-dot)' },
+  UNCONFIRMED: { bg: 'var(--unconf-bg)', fg: 'var(--unconf-fg)', dot: 'var(--unconf-dot)' },
+};
+
+const clientPayload = {
+  station: statusData.station,
+  labels: {
+    ca: {
+      title: 'Semàfor de Montserrat Avui',
+      global: UI.ca.globalStatusTitle,
+      states: UI.ca.states,
+      footer: 'Dades oficials en directe · Veure web',
+      homeUrl: `${base}/`,
+    },
+    es: {
+      title: 'Semáforo de Montserrat Hoy',
+      global: UI.es.globalStatusTitle,
+      states: UI.es.states,
+      footer: 'Datos oficiales en directo · Ver web',
+      homeUrl: `${base}/es/`,
+    },
+    en: {
+      title: 'Montserrat Today Traffic Light',
+      global: UI.en.globalStatusTitle,
+      states: UI.en.states,
+      footer: 'Live official data · Open full guide',
+      homeUrl: `${base}/en/`,
+    },
+  },
+  items: evaluated.map(({ item }) => ({
+    id: item.id,
+    raw_state: item.state,
+    expires_at: item.expires_at,
+    source_url: item.source_url,
+    title: { ca: item.title_ca, es: item.title_es, en: item.title_en },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Semàfor de Montserrat | montserratavui.cat</title>
+    <script is:inline>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var themeParam = params.get('theme') || 'auto';
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme =
+            themeParam === 'dark' || themeParam === 'light'
+              ? themeParam
+              : prefersDark
+              ? 'dark'
+              : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var langParam = params.get('lang');
+          if (langParam === 'ca' || langParam === 'es' || langParam === 'en') {
+            document.documentElement.setAttribute('lang', langParam);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-transparent p-2 text-[var(--text-primary)]">
+    <div
+      id="embed-widget"
+      class="mx-auto max-w-md overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm"
+    >
+      <div class="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-4 py-3">
+        <div class="flex items-center gap-2">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 text-[var(--accent)]" fill="currentColor">
+            <path d="M2 20L7.5 8l3.5 5 3-7 3.5 6L22 20H2z" />
+          </svg>
+          <div>
+            <p id="embed-title" class="text-sm font-extrabold leading-tight">Semàfor de Montserrat Avui</p>
+            <p class="text-[11px] text-[var(--text-secondary)] tabular-nums">
+              Sant Dimes 918 m · {statusData.station.temp_c}°C · {statusData.station.wind_kmh} km/h
+            </p>
+          </div>
+        </div>
+        <span
+          id="embed-global-badge"
+          class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-wide"
+          style={`background-color: ${stateColors[globalState].bg}; color: ${stateColors[globalState].fg};`}
+        >
+          <span
+            id="embed-global-dot"
+            aria-hidden="true"
+            class="h-2 w-2 rounded-full"
+            style={`background-color: ${stateColors[globalState].dot};`}
+          ></span>
+          <span id="embed-global-text">{UI.ca.states[globalState]}</span>
+        </span>
+      </div>
+
+      <ul class="divide-y divide-[var(--border-subtle)] px-4">
+        {evaluated.map(({ item, state }) => {
+          const st = stateColors[state];
+          return (
+            <li
+              class="flex items-center justify-between gap-3 py-2.5 text-xs"
+              data-embed-id={item.id}
+            >
+              <span class="font-semibold text-[var(--text-primary)]" data-embed-title>
+                {item.title_ca}
+              </span>
+              <span
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-bold"
+                style={`background-color: ${st.bg}; color: ${st.fg};`}
+                data-embed-badge
+              >
+                <span
+                  aria-hidden="true"
+                  class="h-1.5 w-1.5 rounded-full"
+                  style={`background-color: ${st.dot};`}
+                  data-embed-dot
+                ></span>
+                <span data-embed-state>{UI.ca.states[state]}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 px-4 py-2 text-[11px] text-[var(--text-secondary)]">
+        <a
+          id="embed-home-link"
+          href={homeCa}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[var(--accent)] hover:underline"
+        >
+          Dades oficials en directe · Veure web ↗
+        </a>
+        <span class="font-mono text-[10px]">montserratavui.cat</span>
+      </div>
+    </div>
+
+    <script is:inline define:vars={{ clientPayload }}>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var rawLang = params.get('lang');
+        var lang = rawLang === 'es' || rawLang === 'en' ? rawLang : 'ca';
+        var copy = clientPayload.labels[lang];
+
+        var titleEl = document.getElementById('embed-title');
+        var homeLink = document.getElementById('embed-home-link');
+        if (titleEl) titleEl.textContent = copy.title;
+        if (homeLink) {
+          homeLink.textContent = copy.footer + ' ↗';
+          homeLink.setAttribute('href', copy.homeUrl);
+        }
+
+        var nowMs = Date.now();
+        function computeState(item) {
+          if (!item.source_url || item.source_url.indexOf('https://') !== 0) return 'UNCONFIRMED';
+          var expMs = new Date(item.expires_at).getTime();
+          if (nowMs > expMs) {
+            return item.raw_state === 'CLOSED' ? 'CLOSED' : 'UNCONFIRMED';
+          }
+          return item.raw_state;
+        }
+
+        var colorMap = {
+          OPEN: { bg: 'var(--open-bg)', fg: 'var(--open-fg)', dot: 'var(--open-dot)' },
+          CAUTION: { bg: 'var(--caution-bg)', fg: 'var(--caution-fg)', dot: 'var(--caution-dot)' },
+          CLOSED: { bg: 'var(--closed-bg)', fg: 'var(--closed-fg)', dot: 'var(--closed-dot)' },
+          UNCONFIRMED: { bg: 'var(--unconf-bg)', fg: 'var(--unconf-fg)', dot: 'var(--unconf-dot)' },
+        };
+
+        var states = [];
+        clientPayload.items.forEach(function (item) {
+          var st = computeState(item);
+          states.push(st);
+          var row = document.querySelector('[data-embed-id="' + item.id + '"]');
+          if (!row) return;
+          var tEl = row.querySelector('[data-embed-title]');
+          var badge = row.querySelector('[data-embed-badge]');
+          var dot = row.querySelector('[data-embed-dot]');
+          var stateEl = row.querySelector('[data-embed-state]');
+          if (tEl) tEl.textContent = item.title[lang];
+          if (stateEl) stateEl.textContent = copy.states[st];
+          if (badge) {
+            badge.style.backgroundColor = colorMap[st].bg;
+            badge.style.color = colorMap[st].fg;
+          }
+          if (dot) dot.style.backgroundColor = colorMap[st].dot;
+        });
+
+        var globalState = 'OPEN';
+        if (states.indexOf('CLOSED') !== -1) globalState = 'CLOSED';
+        else if (states.indexOf('CAUTION') !== -1) globalState = 'CAUTION';
+        else if (states.indexOf('UNCONFIRMED') !== -1) globalState = 'UNCONFIRMED';
+
+        var gBadge = document.getElementById('embed-global-badge');
+        var gDot = document.getElementById('embed-global-dot');
+        var gText = document.getElementById('embed-global-text');
+        if (gText) gText.textContent = copy.states[globalState];
+        if (gBadge) {
+          gBadge.style.backgroundColor = colorMap[globalState].bg;
+          gBadge.style.color = colorMap[globalState].fg;
+        }
+        if (gDot) gDot.style.backgroundColor = colorMap[globalState].dot;
+      })();
+    </script>
+  </body>
+</html>

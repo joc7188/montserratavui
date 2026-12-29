@@ -1,23 +1,102 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JsonLd from '../../../components/JsonLd.astro';
 import statusData from '../../../data/status.json';
+import { computeDisplayState, type StatusItem } from '../../../lib/schema';
+import { UI, getLocalizedPath } from '../../../i18n/translations';
+
+const lang = 'en';
+const slug = 'fonts';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+const apiPath = `${base}/api/v1/status.json`;
+const embedUrl = new URL(`${base}/embed/semafor/?lang=en&theme=auto`, Astro.site).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Official Sources & Methodology', item: pageUrl },
+  ],
+};
+
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleString('en-GB', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Madrid',
+  });
+}
 ---
 
-<BaseLayout lang="en" slug="fonts" title="Official sources & methodology | montserratavui.cat">
-  <article class="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-    <h1 class="text-2xl font-extrabold">Official sources &amp; methodology</h1>
-    <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-      Every traffic light item has a strict freshness window (TTL). If an official source cannot be verified recently, the system automatically displays <strong>UNCONFIRMED</strong> and never assumes an access is open.
-    </p>
-    <ul class="space-y-3 text-sm">
-      {statusData.items.map((item) => (
-        <li class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-          <span class="font-semibold">{item.title_en}</span>
-          <a href={item.source_url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
-            {item.source_name} ↗
-          </a>
-        </li>
-      ))}
-    </ul>
+<BaseLayout
+  lang={lang}
+  slug={slug}
+  title="Official Sources, TTL Methodology & API | montserratavui.cat"
+  description="Official data sources for Montserrat's daily traffic light, fail-safe TTL expiration policy, JSON API endpoint, and embeddable widget."
+>
+  <JsonLd schemas={breadcrumbSchema} />
+
+  <article class="space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Home</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Sources & methodology</span>
+    </nav>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Transparency</p>
+      <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Official Sources & Fail-Safe Methodology</h1>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        Every indicator in the traffic light carries an explicit validity window (<strong>TTL</strong>) and a verifiable HTTPS official source. If an entry expires without fresh verification, it automatically degrades to <strong>UNCONFIRMED</strong> (or stays <strong>CLOSED</strong> if already closed): <em>montserratavui.cat</em> never assumes a trail or access is open.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Sources & TTL Validity Table</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Area</th>
+              <th class="py-2.5 pr-4">Current state</th>
+              <th class="py-2.5 pr-4">Verified</th>
+              <th class="py-2.5 pr-4">Expires (TTL)</th>
+              <th class="py-2.5">Official source</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            {(statusData.items as StatusItem[]).map((item) => {
+              const state = computeDisplayState(item);
+              return (
+                <tr>
+                  <td class="py-2.5 pr-4 font-semibold">{item.title_en}</td>
+                  <td class="py-2.5 pr-4 font-bold text-xs">{UI.en.states[state]}</td>
+                  <td class="py-2.5 pr-4 text-xs text-[var(--text-secondary)] tabular-nums">{formatDate(item.verified_at)}</td>
+                  <td class="py-2.5 pr-4 text-xs text-[var(--text-secondary)] tabular-nums">{formatDate(item.expires_at)}</td>
+                  <td class="py-2.5 text-xs font-semibold">
+                    <a href={item.source_url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                      {item.source_name} ↗
+                    </a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Open Data (JSON API) & Embeddable Widget</h2>
+      <p class="text-sm text-[var(--text-secondary)]">
+        Fetch computed live status in JSON at <a href={apiPath} class="font-mono font-semibold text-[var(--accent)] hover:underline">/api/v1/status.json</a> or embed the traffic light on your hotel or tour website:
+      </p>
+      <pre class="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-xs font-mono text-[var(--text-primary)]"><code>{`<iframe src="${embedUrl}" width="100%" height="360" style="border:0;max-width:440px;" loading="lazy" title="Montserrat Traffic Light"></iframe>`}</code></pre>
+    </section>
   </article>
 </BaseLayout>

@@ -1,12 +1,52 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../i18n/translations';
+
+const lang = 'en';
+const slug = 'avis-legal';
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Legal Notice & Safety', item: pageUrl },
+  ],
+};
 ---
 
-<BaseLayout lang="en" slug="avis-legal" title="Legal notice & privacy | montserratavui.cat">
-  <article class="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm leading-relaxed text-[var(--text-secondary)]">
-    <h1 class="text-2xl font-extrabold text-[var(--text-primary)]">Legal notice &amp; disclaimer</h1>
-    <p><strong>montserratavui.cat</strong> is an independent informational guide based on public official sources (Patronat de la Muntanya de Montserrat, Agents Rurals, FGC, Servei Català de Trànsit, Meteocat, Aeri de Montserrat, and Abbey of Montserrat).</p>
-    <p>Information is provided for guidance only. On-site instructions from emergency services, Agents Rurals, Bombers, and road signage always prevail.</p>
-    <p>This prototype does not use tracking cookies or collect personal data.</p>
+<BaseLayout
+  lang={lang}
+  slug={slug}
+  title="Legal Notice, LSSI-CE & Mountain Safety | montserratavui.cat"
+  description="Legal notice under Spanish LSSI-CE, cookie-free privacy policy, and mountain safety disclaimer."
+>
+  <JsonLd schemas={breadcrumbSchema} />
+
+  <article class="space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Home</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Legal notice</span>
+    </nav>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">LSSI-CE & Safety</p>
+      <h1 class="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        Legal Notice, Privacy & Mountain Safety Disclaimer
+      </h1>
+      <p>
+        <strong>Identification (LSSI-CE):</strong> <strong>montserratavui.cat</strong> is an independent, non-commercial informational project that aggregates public status data on access, transit, trails, and weather for Montserrat. It is not affiliated with Abadia de Montserrat, Ferrocarrils de la Generalitat de Catalunya (FGC), Aeri de Montserrat, or Patronat de la Muntanya de Montserrat.
+      </p>
+      <p>
+        <strong>Mountain safety disclaimer:</strong> Information is provided for guidance only. Mountain weather and access conditions can change rapidly. On-site instructions from <strong>Agents Rurals</strong>, <strong>Bombers de la Generalitat</strong>, <strong>Servei Català de Trànsit</strong>, <strong>Patronat</strong>, and official signage always take precedence.
+      </p>
+      <p>
+        <strong>Privacy & cookies:</strong> This site uses no advertising or tracking cookies and collects no personal data. Only your light/dark theme preference is stored locally in your browser (<code>localStorage</code>) if you toggle it manually.
+      </p>
+    </section>
   </article>
 </BaseLayout>

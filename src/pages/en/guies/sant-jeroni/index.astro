@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LiveStatusBanner from '../../../../components/LiveStatusBanner.astro';
+import JsonLd from '../../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../../i18n/translations';
+
+const lang = 'en';
+const slug = 'guies/sant-jeroni';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const title = 'Sant Jeroni Summit Hike (Montserrat): Distance, Time, Safety & Plan B | montserratavui.cat';
+const description =
+  'Complete guide to hiking Sant Jeroni (1,236 m): 7 km and 2h30 from the Monastery, or shorter 4.5 km route via Sant Joan Funicular. Water, shade, wind, ice, Pla Alfa, dogs, and Plan B.';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Sant Jeroni Hike', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Hiking Sant Jeroni (1,236 m): Monastery route vs Sant Joan Funicular',
+    description,
+    inLanguage: 'en',
+    dateModified: '2026-12-29',
+    author: { '@type': 'Organization', name: 'montserratavui.cat' },
+    publisher: { '@type': 'Organization', name: 'montserratavui.cat' },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to hike Sant Jeroni safely',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Check trails, weather & Pla Alfa status',
+        text: 'Before setting off, check wind speed at Sant Dimes station (918 m) and the current Pla Alfa fire-risk level.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Choose Monastery start (7 km) or Sant Joan Funicular (4.5 km)',
+        text: 'From the Monastery via Pas dels Francesos is 7 km (2h30–3h, +500 m). Taking the Sant Joan Funicular saves 250 m of climbing.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Carry water and proper footwear',
+        text: 'There are no reliable drinking fountains on the upper trail. Bring at least 1.5 L of water per person and grippy hiking shoes.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How long does the Sant Jeroni hike take?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'From the Monastery it is roughly 7 km round-trip, taking 2h30 to 3h00 (+500 m elevation gain). Taking the Sant Joan Funicular shortens it to 4.5 km and ~1h30.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I hike Sant Jeroni with a dog or a stroller?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Dogs are allowed on a leash (carry extra water for them). The trail is not suitable for strollers or wheelchairs due to hundreds of steep stone steps.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is there drinking water on the Sant Jeroni trail?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No, there are no reliable potable water fountains once you leave the Monastery grounds. Carry at least 1.5 L per person.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout lang={lang} slug={slug} title={title} description={description}>
+  <JsonLd schemas={schemas} />
+
+  <article class="space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Home</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Sant Jeroni Hike</span>
+    </nav>
+
+    <LiveStatusBanner areas={['TRAILS', 'WEATHER', 'FIRE_RISK', 'FUNICULARS']} lang={lang} />
+
+    <header class="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
+      <img
+        src={`${base}/images/plan-sant-jeroni.webp`}
+        alt="Summit trail to Sant Jeroni with panoramic views over Montserrat"
+        width="900"
+        height="600"
+        class="h-52 w-full object-cover sm:h-64"
+      />
+      <div class="space-y-3 p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Hiking Guide</p>
+        <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Sant Jeroni Summit Hike (1,236 m): Distance, Safety & Funicular Shortcut
+        </h1>
+        <div class="rounded-xl border-l-4 border-[var(--accent)] bg-[var(--bg-elevated)]/60 p-4 text-sm leading-relaxed">
+          <strong>Quick answer:</strong> Montserrat's highest peak (1,236 m) is a <strong>7 km round-trip (~2h30)</strong> from the Monastery (+500 m elevation gain). For an easier climb, ride the <strong>Sant Joan Funicular</strong> up first: that leaves <strong>4.5 km (~1h30)</strong> and +260 m of elevation gain.
+        </div>
+      </div>
+    </header>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Route Comparison</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Option</th>
+              <th class="py-2.5 pr-4">Distance (round-trip)</th>
+              <th class="py-2.5 pr-4">Estimated time</th>
+              <th class="py-2.5">Elevation gain</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">From the Monastery (Pas dels Francesos)</td>
+              <td class="py-2.5 pr-4 tabular-nums">7.0 km</td>
+              <td class="py-2.5 pr-4 tabular-nums">2h30 – 3h00</td>
+              <td class="py-2.5 tabular-nums">+500 m</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Via Sant Joan Funicular</td>
+              <td class="py-2.5 pr-4 tabular-nums">4.5 km</td>
+              <td class="py-2.5 pr-4 tabular-nums">1h30 – 1h45</td>
+              <td class="py-2.5 tabular-nums">+260 m</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Safety: Water, Shade, Wind, Ice & Pla Alfa</h2>
+      <ul class="grid gap-3 text-sm sm:grid-cols-2">
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Water & shade</p>
+          <p class="mt-1 text-[var(--text-secondary)]">No reliable fountains on the upper ridge. Carry at least 1.5 L of water per person; the final ridge is fully sun-exposed in summer.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Wind & winter ice</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Shaded stone steps in Pas dels Francesos can ice over in winter. Check Meteocat Sant Dimes (918 m) wind readings before starting.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Pla Alfa (fire risk)</p>
+          <p class="mt-1 text-[var(--text-secondary)]">At Pla Alfa Level 3 or 4, Agents Rurals may restrict or close Natural Park hiking trails.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Dogs, strollers & wheelchairs</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Dogs are welcome on a leash (bring extra water for them). Not suitable for strollers or wheelchairs due to steep stone steps.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Plan B for wind, ice, or Pla Alfa closures</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        If weather or fire-risk restrictions rule out the summit, walk the <strong>Camí dels Degotalls</strong> (3.5 km flat, shaded, stroller-friendly path from the Monastery square) or visit the Abbey and Montserrat Museum.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Official Sources</h2>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/Consells/consells.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Patronat de la Muntanya ↗</a>
+        <a href="https://www.meteo.cat/observacions/xema/dades?codi=WN" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Meteocat Sant Dimes (WN) ↗</a>
+        <a href="https://interior.gencat.cat/ca/arees_dactuacio/agents_rurals/pla_alfa/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Agents Rurals · Pla Alfa ↗</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

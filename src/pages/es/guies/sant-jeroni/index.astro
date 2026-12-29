@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LiveStatusBanner from '../../../../components/LiveStatusBanner.astro';
+import JsonLd from '../../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../../i18n/translations';
+
+const lang = 'es';
+const slug = 'guies/sant-jeroni';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const title = 'Ruta a Sant Jeroni (Montserrat): distancia, tiempo, seguridad y Plan B | montserratavui.cat';
+const description =
+  'Guía completa para subir a Sant Jeroni (1.236 m): 7 km y 2h30 desde el Monasterio o ruta corta con el Funicular de Sant Joan. Agua, sombra, viento, hielo, Plan Alfa, perros y Plan B.';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Ruta a Sant Jeroni', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Subir a Sant Jeroni (1.236 m): ruta desde el Monasterio y por el Funicular de Sant Joan',
+    description,
+    inLanguage: 'es',
+    dateModified: '2026-12-29',
+    author: { '@type': 'Organization', name: 'montserratavui.cat' },
+    publisher: { '@type': 'Organization', name: 'montserratavui.cat' },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Cómo subir a Sant Jeroni con seguridad',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Comprueba el semáforo de senderos, tiempo y Plan Alfa',
+        text: 'Antes de empezar, revisa el viento en la estación Sant Dimes (918 m) y el nivel del Plan Alfa.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Elige ruta desde el Monasterio (7 km) o desde Sant Joan (4,5 km)',
+        text: 'Desde el Monasterio por el Pas dels Francesos son 7 km (2h30–3h, +500 m). Con el Funicular de Sant Joan ahorras 250 m de desnivel.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Lleva agua y calzado de montaña',
+        text: 'No hay fuentes potables fiables en el tramo superior. Lleva mínimo 1,5 L de agua por persona y botas o zapatillas con buen agarre.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿Cuánto se tarda en subir a Sant Jeroni?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Desde el Monasterio son unos 7 km ida y vuelta, que se hacen en 2h30 a 3h00 (+500 m de desnivel). Si tomas el Funicular de Sant Joan, la ruta baja a 4,5 km y ~1h30.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Se puede hacer Sant Jeroni con perro o con carrito?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Los perros pueden subir siempre que vayan atados con correa (lleva agua para ellos). En cambio, la ruta no es apta para carritos ni sillas de ruedas por los cientos de escalones de piedra.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Hay agua en el camino a Sant Jeroni?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No hay puntos de agua potable fiables una vez sales del recinto del Monasterio. Lleva al menos 1,5 litros por persona.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout lang={lang} slug={slug} title={title} description={description}>
+  <JsonLd schemas={schemas} />
+
+  <article class="space-y-6">
+    <nav aria-label="Migas de pan" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Inicio</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Ruta a Sant Jeroni</span>
+    </nav>
+
+    <LiveStatusBanner areas={['TRAILS', 'WEATHER', 'FIRE_RISK', 'FUNICULARS']} lang={lang} />
+
+    <header class="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
+      <img
+        src={`${base}/images/plan-sant-jeroni.webp`}
+        alt="Sendero a la cima de Sant Jeroni con vistas panorámicas en Montserrat"
+        width="900"
+        height="600"
+        class="h-52 w-full object-cover sm:h-64"
+      />
+      <div class="space-y-3 p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Guía de senderismo</p>
+        <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Ruta a Sant Jeroni (1.236 m): distancia, seguridad y opción con funicular
+        </h1>
+        <div class="rounded-xl border-l-4 border-[var(--accent)] bg-[var(--bg-elevated)]/60 p-4 text-sm leading-relaxed">
+          <strong>Respuesta rápida:</strong> La cima más alta de Montserrat (1.236 m) está a <strong>7 km ida y vuelta (~2h30)</strong> desde el Monasterio (+500 m de desnivel). Si prefieres acortarla, sube con el <strong>Funicular de Sant Joan</strong>: quedan <strong>4,5 km (~1h30)</strong> y +260 m de desnivel.
+        </div>
+      </div>
+    </header>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Comparativa de las dos rutas</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Opción</th>
+              <th class="py-2.5 pr-4">Distancia (ida/vuelta)</th>
+              <th class="py-2.5 pr-4">Tiempo estimado</th>
+              <th class="py-2.5">Desnivel</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Desde el Monasterio (Pas dels Francesos)</td>
+              <td class="py-2.5 pr-4 tabular-nums">7,0 km</td>
+              <td class="py-2.5 pr-4 tabular-nums">2h30 – 3h00</td>
+              <td class="py-2.5 tabular-nums">+500 m</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Con Funicular de Sant Joan</td>
+              <td class="py-2.5 pr-4 tabular-nums">4,5 km</td>
+              <td class="py-2.5 pr-4 tabular-nums">1h30 – 1h45</td>
+              <td class="py-2.5 tabular-nums">+260 m</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Seguridad: agua, sombra, viento, hielo y Plan Alfa</h2>
+      <ul class="grid gap-3 text-sm sm:grid-cols-2">
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Agua y sombra</p>
+          <p class="mt-1 text-[var(--text-secondary)]">No hay fuentes fiables en el tramo superior. Lleva mínimo 1,5 L de agua. En verano, la cresta final no tiene sombra.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Viento y hielo en invierno</p>
+          <p class="mt-1 text-[var(--text-secondary)]">En el Pas dels Francesos y los escalones umbríos puede formarse hielo en invierno. Consulta Meteocat Sant Dimes (918 m) antes de salir.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Plan Alfa (riesgo de incendio)</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Con Plan Alfa nivel 3 o 4, los Agents Rurals pueden restringir el acceso a los senderos del Parque Natural.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Perros, carritos y PMR</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Perros siempre atados con correa (lleva agua para ellos). Ruta no apta para carritos ni sillas de ruedas por los escalones de piedra.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Plan B si hay viento, hielo o Plan Alfa</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        Si el tiempo o el riesgo de incendio desaconsejan subir a la cima, recorre el <strong>Camí dels Degotalls</strong> (3,5 km llanos, con sombra y apto para carritos desde la plaza del Monasterio) o visita la Abadía y el Museo de Montserrat.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Fuentes oficiales</h2>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="https://www.gencat.cat/patronatmontserrat/MapaRegEscPNMM/Consells/consells.html" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Patronat de la Muntanya ↗</a>
+        <a href="https://www.meteo.cat/observacions/xema/dades?codi=WN" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Meteocat Sant Dimes (WN) ↗</a>
+        <a href="https://interior.gencat.cat/ca/arees_dactuacio/agents_rurals/pla_alfa/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Agents Rurals · Plan Alfa ↗</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

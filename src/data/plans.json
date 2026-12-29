@@ -1,8 +1,16 @@
 [
   {
     "slug": "cremallera-pla-sant-miquel",
-    "tags": ["kids", "stroller", "dog", "half_day", "free"],
-    "required_areas": ["CREMALLERA"],
+    "tags": [
+      "kids",
+      "stroller",
+      "dog",
+      "half_day",
+      "free"
+    ],
+    "required_areas": [
+      "CREMALLERA"
+    ],
     "closed_weekdays": [],
     "max_fire_level": 3,
     "duration_min": 90,
@@ -13,12 +21,20 @@
     "body_ca": "Aparcament gratuït a Monistrol-Vila i pujada còmoda en Cremallera (adaptat per a cotxets). Passeig asfaltat fins a la Creu de Sant Miquel amb vistes espectaculars. Gossos gratuïts amb corretja i morrió.",
     "body_es": "Parking gratuito en Monistrol-Vila y subida cómoda en Cremallera (adaptado para carritos). Paseo asfaltado hasta la Creu de Sant Miquel con vistas espectaculares. Perros gratis con correa y bozal.",
     "body_en": "Free parking at Monistrol-Vila and easy Rack Railway ride (stroller-friendly). Paved walk to Creu de Sant Miquel viewpoint. Dogs ride free with leash and muzzle.",
-    "official_link": "https://turistren.cat/trens/cremallera-i-funiculars-de-montserrat/"
+    "official_link": "https://turistren.cat/trens/cremallera-i-funiculars-de-montserrat/",
+    "image": "/images/plan-cremallera.webp"
   },
   {
     "slug": "abadia-escolania-museu",
-    "tags": ["kids", "stroller", "rain", "half_day"],
-    "required_areas": ["MONASTERY"],
+    "tags": [
+      "kids",
+      "stroller",
+      "rain",
+      "half_day"
+    ],
+    "required_areas": [
+      "MONASTERY"
+    ],
     "closed_weekdays": [],
     "max_fire_level": 4,
     "duration_min": 150,
@@ -29,13 +45,22 @@
     "body_ca": "Ideal si plou o fa vent fort. Revisa si avui cal reserva prèvia per entrar al Cambril o escoltar l'Escolania (13:00 h de dilluns a divendres). No s'admeten gossos a l'interior.",
     "body_es": "Ideal si llueve o hace viento fuerte. Revisa si hoy hace falta reserva previa para el Camarín o la Escolanía (13:00 h de lunes a viernes). No se admiten perros en el interior.",
     "body_en": "Ideal for rainy or windy days. Check if advance booking is required today for the Black Madonna or Boys' Choir (13:00 Mon–Fri). No dogs allowed inside.",
-    "official_link": "https://abadiamontserrat.cat/santuari/horaris"
+    "official_link": "https://abadiamontserrat.cat/santuari/horaris",
+    "image": "/images/plan-abadia.webp"
   },
   {
     "slug": "coves-del-salnitre-collbato",
-    "tags": ["kids", "rain", "half_day"],
-    "required_areas": ["ROADS"],
-    "closed_weekdays": [1],
+    "tags": [
+      "kids",
+      "rain",
+      "half_day"
+    ],
+    "required_areas": [
+      "ROADS"
+    ],
+    "closed_weekdays": [
+      1
+    ],
     "max_fire_level": 4,
     "duration_min": 90,
     "difficulty": "easy",
@@ -45,12 +70,19 @@
     "body_ca": "Visita guiada subterrània a 14 °C constants tot l'any, perfecta per a dies de pluja o calor extrema. Tancat els dilluns; recomanable reservar entrada.",
     "body_es": "Visita guiada subterránea a 14 °C constantes todo el año, perfecta para días de lluvia o calor extremo. Cerrado los lunes; recomendable reservar.",
     "body_en": "Guided underground cave tour at a constant 14 °C year-round, great for rain or extreme heat. Closed Mondays; booking recommended.",
-    "official_link": "https://www.collbato.cat/"
+    "official_link": "https://www.collbato.cat/",
+    "image": "/images/plan-coves.webp"
   },
   {
     "slug": "cami-de-les-aigues-monistrol",
-    "tags": ["dog", "half_day", "free"],
-    "required_areas": ["TRAILS"],
+    "tags": [
+      "dog",
+      "half_day",
+      "free"
+    ],
+    "required_areas": [
+      "TRAILS"
+    ],
     "closed_weekdays": [],
     "max_fire_level": 3,
     "duration_min": 105,
@@ -61,12 +93,19 @@
     "body_ca": "4,5 km de pujada clàssica amb ombra parcial i bones vistes de la cara nord. Gossos sempre lligats dins del Parc Natural.",
     "body_es": "4,5 km de subida clásica con sombra parcial y buenas vistas de la cara norte. Perros siempre atados dentro del Parque Natural.",
     "body_en": "4.5 km classic ascent with partial shade and great north-face views. Dogs must be kept on a leash inside the Natural Park.",
-    "official_link": "https://www.gencat.cat/patronatmontserrat/QR/Canal/canal_cat.html"
+    "official_link": "https://www.gencat.cat/patronatmontserrat/QR/Canal/canal_cat.html",
+    "image": "/images/plan-cami-aigues.webp"
   },
   {
     "slug": "sant-jeroni-desde-monestir",
-    "tags": ["dog", "free"],
-    "required_areas": ["TRAILS", "WEATHER"],
+    "tags": [
+      "dog",
+      "free"
+    ],
+    "required_areas": [
+      "TRAILS",
+      "WEATHER"
+    ],
     "closed_weekdays": [],
     "max_fire_level": 3,
     "duration_min": 150,
@@ -77,6 +116,7 @@
     "body_ca": "7 km (anada i tornada) fins al punt més alt del massís. Evitar en cas de tempesta elèctrica, vent fort o risc extrem d'incendi.",
     "body_es": "7 km (ida y vuelta) hasta el punto más alto del macizo. Evitar en caso de tormenta eléctrica, viento fuerte o riesgo extremo de incendio.",
     "body_en": "7 km round trip to the highest peak of Montserrat. Avoid during thunderstorms, strong winds, or extreme fire risk.",
-    "official_link": "https://www.gencat.cat/patronatmontserrat/QR/SantJeroni/SJeroni_cat.html"
+    "official_link": "https://www.gencat.cat/patronatmontserrat/QR/SantJeroni/SJeroni_cat.html",
+    "image": "/images/plan-sant-jeroni.webp"
   }
 ]

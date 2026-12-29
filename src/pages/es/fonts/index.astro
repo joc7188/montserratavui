@@ -1,23 +1,102 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JsonLd from '../../../components/JsonLd.astro';
 import statusData from '../../../data/status.json';
+import { computeDisplayState, type StatusItem } from '../../../lib/schema';
+import { UI, getLocalizedPath } from '../../../i18n/translations';
+
+const lang = 'es';
+const slug = 'fonts';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+const apiPath = `${base}/api/v1/status.json`;
+const embedUrl = new URL(`${base}/embed/semafor/?lang=es&theme=auto`, Astro.site).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Fuentes oficiales y metodología', item: pageUrl },
+  ],
+};
+
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleString('es-ES', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Madrid',
+  });
+}
 ---
 
-<BaseLayout lang="es" slug="fonts" title="Fuentes oficiales y metodología | montserratavui.cat">
-  <article class="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-    <h1 class="text-2xl font-extrabold">Fuentes oficiales y metodología</h1>
-    <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-      Cada dato del semáforo tiene una ventana de frescura (TTL). Si una fuente no se ha podido verificar recientemente, el sistema muestra automáticamente <strong>SIN CONFIRMAR</strong> y nunca asume que un acceso está abierto.
-    </p>
-    <ul class="space-y-3 text-sm">
-      {statusData.items.map((item) => (
-        <li class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
-          <span class="font-semibold">{item.title_es}</span>
-          <a href={item.source_url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
-            {item.source_name} ↗
-          </a>
-        </li>
-      ))}
-    </ul>
+<BaseLayout
+  lang={lang}
+  slug={slug}
+  title="Fuentes oficiales, metodología TTL y API | montserratavui.cat"
+  description="Fuentes oficiales del semáforo de Montserrat, política de caducidad fail-safe (TTL), endpoint JSON y widget incrustable."
+>
+  <JsonLd schemas={breadcrumbSchema} />
+
+  <article class="space-y-6">
+    <nav aria-label="Migas de pan" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Inicio</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Fuentes y metodología</span>
+    </nav>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Transparencia</p>
+      <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Fuentes oficiales y metodología fail-safe</h1>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        Cada indicador del semáforo tiene una ventana de validez explícita (<strong>TTL</strong>) y una fuente oficial verificable por HTTPS. Si un dato caduca sin renovación, el sistema lo degrada automáticamente a <strong>SIN CONFIRMAR</strong> (o mantiene <strong>CERRADO</strong> si ya lo estaba): <em>montserratavui.cat</em> nunca asume que un acceso está abierto.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Tabla de fuentes y caducidad (TTL)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Ámbito</th>
+              <th class="py-2.5 pr-4">Estado actual</th>
+              <th class="py-2.5 pr-4">Verificado</th>
+              <th class="py-2.5 pr-4">Caduca (TTL)</th>
+              <th class="py-2.5">Fuente oficial</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            {(statusData.items as StatusItem[]).map((item) => {
+              const state = computeDisplayState(item);
+              return (
+                <tr>
+                  <td class="py-2.5 pr-4 font-semibold">{item.title_es}</td>
+                  <td class="py-2.5 pr-4 font-bold text-xs">{UI.es.states[state]}</td>
+                  <td class="py-2.5 pr-4 text-xs text-[var(--text-secondary)] tabular-nums">{formatDate(item.verified_at)}</td>
+                  <td class="py-2.5 pr-4 text-xs text-[var(--text-secondary)] tabular-nums">{formatDate(item.expires_at)}</td>
+                  <td class="py-2.5 text-xs font-semibold">
+                    <a href={item.source_url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">
+                      {item.source_name} ↗
+                    </a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Datos abiertos (API JSON) y Widget incrustable</h2>
+      <p class="text-sm text-[var(--text-secondary)]">
+        Puedes consultar el estado calculado en JSON en <a href={apiPath} class="font-mono font-semibold text-[var(--accent)] hover:underline">/api/v1/status.json</a> o incrustar el semáforo en la web de tu alojamiento o agencia:
+      </p>
+      <pre class="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 text-xs font-mono text-[var(--text-primary)]"><code>{`<iframe src="${embedUrl}" width="100%" height="360" style="border:0;max-width:440px;" loading="lazy" title="Semáforo de Montserrat"></iframe>`}</code></pre>
+    </section>
   </article>
 </BaseLayout>

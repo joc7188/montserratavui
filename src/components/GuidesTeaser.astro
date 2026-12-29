@@ -1,0 +1,41 @@
+---
+import { UX, getLocalizedPath, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const x = UX[lang];
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+---
+
+<section id="guies" class="scroll-mt-24 space-y-4">
+  <div>
+    <h2 class="section-title">{x.guidesTitle}</h2>
+    <p class="text-sm text-[var(--text-secondary)]">{x.guidesSubtitle}</p>
+  </div>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    {x.guides.map((g) => (
+      <a
+        href={getLocalizedPath(lang, g.slug)}
+        class="card card-hover group relative flex min-h-56 flex-col justify-end overflow-hidden text-white"
+      >
+        <img
+          src={`${base}/images/${g.img}.webp`}
+          alt=""
+          width="640"
+          height="400"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10"></div>
+        <div class="relative space-y-1.5 p-4">
+          <h3 class="text-lg font-extrabold leading-tight">{g.title}</h3>
+          <p class="text-sm leading-snug text-white/90">{g.desc}</p>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-300">{x.read} →</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

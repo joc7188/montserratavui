@@ -1,0 +1,57 @@
+---
+import { UX, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const x = UX[lang];
+const bookUrl = 'https://abadiamontserrat.cat/santuari/horaris';
+const wd = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Madrid' });
+const weekend = wd === 'Sat' || wd === 'Sun';
+---
+
+<aside
+  aria-label={x.abbeyTitle}
+  data-abbey-bar
+  class="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+>
+  <div class="flex items-start gap-3">
+    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-elevated)] text-[var(--accent)]">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6M12 4V2M11 2h2"/>
+      </svg>
+    </span>
+    <div class="text-sm">
+      <p class="font-bold text-[var(--text-primary)]">{x.abbeyTitle} · <span class="text-[var(--text-secondary)]">{x.abbeyToday}</span></p>
+      <p data-abbey-weekday class="text-[var(--text-secondary)]" hidden={weekend}>{x.abbeyWeekday}</p>
+      <p data-abbey-weekend class="font-medium text-[var(--caution-fg)]" hidden={!weekend}>{x.abbeyWeekend}</p>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-2 text-xs">
+    <span class="pill bg-[var(--bg-elevated)] text-[var(--text-primary)]">
+      <span aria-hidden="true">♪</span> {x.abbeyChoir} · {x.abbeyChoirTime}
+    </span>
+    <a
+      href={bookUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-9 items-center rounded-lg bg-[var(--accent)] px-3 py-1.5 font-bold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)]"
+    >
+      {x.abbeyBook} ↗
+    </a>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    try {
+      var wd = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Madrid' }).format(new Date());
+      var we = wd === 'Sat' || wd === 'Sun';
+      var a = document.querySelector('[data-abbey-weekday]');
+      var b = document.querySelector('[data-abbey-weekend]');
+      if (a) a.hidden = we;
+      if (b) b.hidden = !we;
+    } catch (e) {}
+  })();
+</script>

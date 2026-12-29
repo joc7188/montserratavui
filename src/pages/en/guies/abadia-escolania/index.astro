@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LiveStatusBanner from '../../../../components/LiveStatusBanner.astro';
+import JsonLd from '../../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../../i18n/translations';
+
+const lang = 'en';
+const slug = 'guies/abadia-escolania';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const title = 'Montserrat Abbey, Black Madonna & Escolania Choir: Times & Tickets | montserratavui.cat';
+const description =
+  'Visiting hours for Montserrat Basilica, the Black Madonna (Cambril), Escolania boys\' choir at 13:00 (Mon–Fri), weekend/holiday booking rules, accessibility, and official ticket links.';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Abbey & Escolania Choir', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Montserrat Abbey, Black Madonna (Cambril) & Escolania Choir: Schedule & Tickets',
+    description,
+    inLanguage: 'en',
+    dateModified: '2026-12-29',
+    author: { '@type': 'Organization', name: 'montserratavui.cat' },
+    publisher: { '@type': 'Organization', name: 'montserratavui.cat' },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to visit the Basilica, Black Madonna & Escolania Choir',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Book a timed slot in advance for weekends & holidays',
+        text: 'Reserve your entry slot for the Basilica and Black Madonna (Cambril) on the official Abbey website before travelling.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Arrive for 13:00 (Mon–Fri) for the Escolania Choir',
+        text: 'The Escolania sings the Salve Regina and Virolai at 13:00 Monday through Friday during school term. Arrive 30–45 minutes early.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Check school holiday dates & dress code',
+        text: 'Dress respectfully (shoulders covered). Dogs are not permitted inside the Basilica or Museum.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What time does the Escolania boys\' choir sing at Montserrat?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'The Escolania sings the Salve Regina and Virolai at 13:00 Monday to Friday during the school term (plus Vespers at 18:45). There is no 13:00 performance on Saturdays or during school holidays.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I need a reservation to see the Black Madonna (La Moreneta)?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, on weekends, public holidays, and peak dates, an advance timed ticket is required via abadiamontserrat.cat.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are the Basilica and Black Madonna wheelchair-accessible?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, there is step-free access to the Basilica and a lift to the Cambril (Black Madonna). Ask staff at the entrance for assistance.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout lang={lang} slug={slug} title={title} description={description}>
+  <JsonLd schemas={schemas} />
+
+  <article class="space-y-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Home</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Abbey & Escolania</span>
+    </nav>
+
+    <LiveStatusBanner areas={['MONASTERY', 'CREMALLERA', 'AERI', 'ROADS']} lang={lang} />
+
+    <header class="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
+      <img
+        src={`${base}/images/plan-abadia.webp`}
+        alt="Stone courtyard and facade of Montserrat Abbey"
+        width="900"
+        height="600"
+        class="h-52 w-full object-cover sm:h-64"
+      />
+      <div class="space-y-3 p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Cultural Guide</p>
+        <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Montserrat Abbey, Black Madonna & Escolania Choir: Schedule & Tickets
+        </h1>
+        <div class="rounded-xl border-l-4 border-[var(--accent)] bg-[var(--bg-elevated)]/60 p-4 text-sm leading-relaxed">
+          <strong>Quick answer:</strong> The <strong>Escolania boys' choir</strong> sings at <strong>13:00 Monday–Friday</strong> (during school term). On <strong>weekends, public holidays, and peak days</strong>, you must book a timed entry slot in advance for the Basilica and the Black Madonna (Cambril) at <a href="https://abadiamontserrat.cat/en/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--accent)] underline">abadiamontserrat.cat</a>.
+        </div>
+      </div>
+    </header>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Opening Hours & Booking Rules</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Area / Event</th>
+              <th class="py-2.5 pr-4">Usual hours</th>
+              <th class="py-2.5">Advance booking</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Montserrat Basilica</td>
+              <td class="py-2.5 pr-4 tabular-nums">07:30 – 20:00</td>
+              <td class="py-2.5">Required on weekends, holidays & peak dates</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Cambril (Black Madonna)</td>
+              <td class="py-2.5 pr-4 tabular-nums">08:00 – 10:30 · 12:00 – 18:15</td>
+              <td class="py-2.5 font-semibold text-[var(--caution-fg)]">Timed slot recommended / required on weekends</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Escolania Choir (Salve & Virolai)</td>
+              <td class="py-2.5 pr-4 tabular-nums">13:00 (Mon–Fri, school term)</td>
+              <td class="py-2.5">Includes Basilica access reservation</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Montserrat Museum</td>
+              <td class="py-2.5 pr-4 tabular-nums">10:00 – 17:45</td>
+              <td class="py-2.5">Separate ticket (included in Tot Montserrat)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Accessibility, Dogs & Practical Tips</h2>
+      <ul class="grid gap-3 text-sm sm:grid-cols-2">
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Wheelchair & stroller access</p>
+          <p class="mt-1 text-[var(--text-secondary)]">The square, Basilica, and Museum are step-free. A lift is available for the Black Madonna (Cambril): ask entrance staff.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold">Dogs</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Dogs are welcome on a leash in the outdoor monastery grounds, but <strong>are not allowed</strong> inside the Basilica, Cambril, or Museum (except assistance dogs).</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Plan B if tickets are sold out or Escolania is on holiday</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        If Cambril or Escolania slots are full, explore the open-air Plaça de Santa Maria, walk to the <strong>Creu de Sant Miquel</strong> viewpoint (30 min flat walk), or stroll the shaded <strong>Camí dels Degotalls</strong>.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Official Booking Links</h2>
+      <div class="flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="https://tickets.montserratvisita.com/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Official Abbey & Black Madonna Tickets ↗</a>
+        <a href="https://www.escolania.cat/en/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Escolania Choir Calendar ↗</a>
+        <a href="https://abadiamontserrat.cat/en/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Abadia de Montserrat ↗</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,120 @@
+---
+import statusData from '../data/status.json';
+import { computeDisplayState, type DomainArea, type StatusItem, type TrafficLight } from '../lib/schema';
+import { UI, getLocalizedPath, type Lang } from '../i18n/translations';
+
+interface Props {
+  areas: DomainArea[];
+  lang: Lang;
+}
+
+const { areas, lang } = Astro.props;
+const t = UI[lang];
+
+const items = (statusData.items as StatusItem[]).filter((item) =>
+  areas.includes(item.area as DomainArea)
+);
+
+const evaluated = items.map((item) => ({
+  item,
+  state: computeDisplayState(item),
+}));
+
+function worstState(states: TrafficLight[]): TrafficLight {
+  if (states.includes('CLOSED')) return 'CLOSED';
+  if (states.includes('CAUTION')) return 'CAUTION';
+  if (states.includes('UNCONFIRMED')) return 'UNCONFIRMED';
+  return 'OPEN';
+}
+
+const overall = worstState(evaluated.map((e) => e.state));
+
+const stateStyles: Record<TrafficLight, { bg: string; fg: string; dot: string }> = {
+  OPEN: { bg: 'var(--open-bg)', fg: 'var(--open-fg)', dot: 'var(--open-dot)' },
+  CAUTION: { bg: 'var(--caution-bg)', fg: 'var(--caution-fg)', dot: 'var(--caution-dot)' },
+  CLOSED: { bg: 'var(--closed-bg)', fg: 'var(--closed-fg)', dot: 'var(--closed-dot)' },
+  UNCONFIRMED: { bg: 'var(--unconf-bg)', fg: 'var(--unconf-fg)', dot: 'var(--unconf-dot)' },
+};
+
+const bannerCopy = {
+  ca: {
+    label: 'Estat en directe',
+    cta: 'Veure semàfor complet',
+  },
+  es: {
+    label: 'Estado en directo',
+    cta: 'Ver semáforo completo',
+  },
+  en: {
+    label: 'Live status',
+    cta: 'View full traffic light',
+  },
+}[lang];
+
+function getTitle(item: StatusItem, l: Lang): string {
+  if (l === 'es') return item.title_es;
+  if (l === 'en') return item.title_en;
+  return item.title_ca;
+}
+
+const overallStyle = stateStyles[overall];
+---
+
+<aside
+  aria-label={bannerCopy.label}
+  class="live-status-banner rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 shadow-xs sm:p-4"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
+        {bannerCopy.label}
+      </span>
+      <span
+        class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold"
+        style={`background-color: ${overallStyle.bg}; color: ${overallStyle.fg};`}
+      >
+        <span
+          aria-hidden="true"
+          class="h-2 w-2 rounded-full"
+          style={`background-color: ${overallStyle.dot};`}
+        ></span>
+        {t.states[overall]}
+      </span>
+    </div>
+
+    <a
+      href={getLocalizedPath(lang)}
+      class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+    >
+      <span>{bannerCopy.cta}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  {evaluated.length > 0 && (
+    <ul class="mt-2.5 flex flex-wrap gap-2">
+      {evaluated.map(({ item, state }) => {
+        const st = stateStyles[state];
+        return (
+          <li
+            class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-2.5 py-1 text-xs"
+            data-status-item
+            data-raw-state={item.state}
+            data-expires-at={item.expires_at}
+            data-source-url={item.source_url}
+          >
+            <span
+              aria-hidden="true"
+              class="h-2 w-2 shrink-0 rounded-full"
+              style={`background-color: ${st.dot};`}
+            ></span>
+            <span class="font-semibold text-[var(--text-primary)]">{getTitle(item, lang)}:</span>
+            <span class="font-bold" style={`color: ${st.fg};`}>
+              {t.states[state]}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+</aside>

@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LiveStatusBanner from '../../../../components/LiveStatusBanner.astro';
+import JsonLd from '../../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../../i18n/translations';
+
+const lang = 'es';
+const slug = 'guies/com-arribar';
+const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const title = 'Cómo llegar a Montserrat hoy: tren R5, Cremallera, Aeri y parking | montserratavui.cat';
+const description =
+  'Guía práctica para subir a Montserrat: comparativa Cremallera vs Aeri, tren FGC R5 desde Pl. Espanya, carreteras BP-1121/BP-1103, parking gratis en Monistrol-Vila, Can Maçana y Plan B.';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Cómo llegar a Montserrat', item: pageUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Cómo llegar a Montserrat: tren R5, Cremallera, Aeri, coche y parkings',
+    description,
+    inLanguage: 'es',
+    dateModified: '2026-12-29',
+    author: { '@type': 'Organization', name: 'montserratavui.cat' },
+    publisher: { '@type': 'Organization', name: 'montserratavui.cat' },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'Cómo subir a Montserrat sin colas ni imprevistos',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Comprueba el semáforo de accesos',
+        text: 'Revisa el estado de las carreteras BP-1121/BP-1103, el Cremallera, el Aeri y los parkings antes de salir.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Elige transporte público (FGC R5) o coche hasta Monistrol-Vila',
+        text: 'Desde Barcelona Pl. Espanya toma la línea R5 hacia Manresa. Si vas en coche, aparca gratis en Monistrol-Vila para evitar las colas del monasterio.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Sube al monasterio en Cremallera o Aeri',
+        text: 'El Cremallera tarda 15 min y es accesible para sillas de ruedas y carritos. El Aeri tarda 5 min pero no está adaptado para PMR.',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿Es mejor subir en Cremallera o en Aeri?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'El Cremallera es la mejor opción para familias con carrito, personas con movilidad reducida (100% accesible) y quienes aparcan gratis en Monistrol-Vila. El Aeri es más rápido (5 min), pero no está adaptado para sillas de ruedas y cierra por mantenimiento del 11 de enero al 4 de febrero de 2027.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Dónde aparcar gratis en Montserrat?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'El parking de la estación de Monistrol-Vila del Cremallera es gratuito y tiene más de 1.000 plazas. El parking del Monasterio es de pago y se llena pronto, y Can Maçana tiene ~100 plazas (6 €) y cierra del 22 de diciembre al 10 de enero.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Pueden subir perros al Cremallera y al Aeri?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Sí, tanto en el Cremallera como en el Aeri los perros viajan gratis siempre que vayan con correa y bozal.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout lang={lang} slug={slug} title={title} description={description}>
+  <JsonLd schemas={schemas} />
+
+  <article class="space-y-6">
+    <nav aria-label="Migas de pan" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Inicio</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Cómo llegar</span>
+    </nav>
+
+    <LiveStatusBanner areas={['ROADS', 'PARKINGS', 'FGC_R5', 'CREMALLERA', 'AERI']} lang={lang} />
+
+    <header class="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm">
+      <img
+        src={`${base}/images/plan-cremallera.webp`}
+        alt="Cremallera de Montserrat subiendo hacia el monasterio"
+        width="900"
+        height="600"
+        class="h-52 w-full object-cover sm:h-64"
+      />
+      <div class="space-y-3 p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Guía de accesos</p>
+        <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          Cómo llegar a Montserrat: tren R5, Cremallera, Aeri y coche
+        </h1>
+        <div class="rounded-xl border-l-4 border-[var(--accent)] bg-[var(--bg-elevated)]/60 p-4 text-sm leading-relaxed">
+          <strong>Respuesta rápida:</strong> La forma más cómoda y sin colas es tomar el tren <strong>FGC R5</strong> desde Barcelona (Pl. Espanya) y enlazar con el <strong>Cremallera</strong> en Monistrol de Montserrat. Si vas en coche, aparca <strong>gratis en Monistrol-Vila</strong> y sube en Cremallera: evitas las obras en la BP-1121 y el parking de pago del Monasterio.
+        </div>
+      </div>
+    </header>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">1. En tren desde Barcelona (FGC R5)</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        La línea <strong>R5 (Barcelona – Manresa)</strong> sale cada hora (con refuerzos en hora punta) desde <strong>Plaça Espanya</strong>. El trayecto dura aproximadamente <strong>1 hora</strong> hasta la base de la montaña.
+      </p>
+      <ul class="grid gap-3 text-sm sm:grid-cols-2">
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold text-[var(--text-primary)]">Parada Aeri de Montserrat</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Baja aquí si tienes billete de teleférico (Aeri). Enlace directo a pie de andén.</p>
+        </li>
+        <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/40 p-3.5">
+          <p class="font-bold text-[var(--text-primary)]">Parada Monistrol de Montserrat</p>
+          <p class="mt-1 text-[var(--text-secondary)]">Baja aquí para enlazar con el <strong>Cremallera</strong>. Recomendado si vas con carrito o silla de ruedas.</p>
+        </li>
+      </ul>
+      <p class="text-xs text-[var(--text-secondary)]">
+        Consejo: los billetes combinados <strong>TransMontserrat</strong> y <strong>Tot Montserrat</strong> incluyen metro, FGC R5, Cremallera/Aeri y funiculares.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">2. Cremallera vs Aeri: comparativa directa</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Criterio</th>
+              <th class="py-2.5 pr-4">Cremallera de Montserrat</th>
+              <th class="py-2.5">Aeri de Montserrat</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Duración del trayecto</td>
+              <td class="py-2.5 pr-4">15 minutos</td>
+              <td class="py-2.5">5 minutos</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Accesibilidad (PMR / carrito)</td>
+              <td class="py-2.5 pr-4 font-semibold text-[var(--open-fg)]">Sí, 100% adaptado</td>
+              <td class="py-2.5 font-semibold text-[var(--closed-fg)]">No adaptado para sillas de ruedas</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Perros</td>
+              <td class="py-2.5 pr-4">Gratis (correa y bozal)</td>
+              <td class="py-2.5">Gratis (correa y bozal)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Parking propio</td>
+              <td class="py-2.5 pr-4">Monistrol-Vila (gratuito, +1.000 plazas)</td>
+              <td class="py-2.5">Estación Aeri en la C-55 (plazas limitadas)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Cierres programados</td>
+              <td class="py-2.5 pr-4">Servicio todo el año</td>
+              <td class="py-2.5 font-semibold text-[var(--caution-fg)]">Parada mantenimiento: 11 ene – 4 feb 2027</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">3. En coche y parkings (BP-1121 / BP-1103)</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        El acceso por carretera se realiza por la <strong>BP-1121</strong> (desde Monistrol de Montserrat) o por la <strong>BP-1103</strong> (desde El Bruc / Can Maçana). Durante la temporada 2026–2027 hay obras puntuales de consolidación de taludes con paso alternativo.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+              <th class="py-2.5 pr-4">Parking</th>
+              <th class="py-2.5 pr-4">Tarifa</th>
+              <th class="py-2.5">Capacidad y notas</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Monistrol-Vila (Cremallera)</td>
+              <td class="py-2.5 pr-4 font-semibold text-[var(--open-fg)]">Gratuito</td>
+              <td class="py-2.5">~1.000 plazas. Ideal para subir en Cremallera sin colas.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Monasterio (arriba en la Abadía)</td>
+              <td class="py-2.5 pr-4">De pago (~6,50–7 €)</td>
+              <td class="py-2.5">Plazas limitadas; se llena antes de las 10:30 en festivos.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">Can Maçana (cara oeste)</td>
+              <td class="py-2.5 pr-4">6 € (días regulados)</td>
+              <td class="py-2.5 font-semibold text-[var(--closed-fg)]">~100 plazas. Cerrado del 22 dic 2026 al 10 ene 2027.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Plan B si hay colas, viento o cierres</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        Si el Aeri está parado por viento o mantenimiento (11/01–04/02/2027), o si el parking del Monasterio está completo, desvíate a <strong>Monistrol-Vila</strong>: el aparcamiento es gratuito y el Cremallera absorbe mucha más capacidad con frecuencia regular.
+      </p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4">
+      <h2 class="text-xl font-bold">Preguntas frecuentes</h2>
+      <dl class="space-y-3 text-sm">
+        <div class="border-b border-[var(--border-subtle)] pb-3">
+          <dt class="font-bold">¿Se puede subir con silla de ruedas o carrito?</dt>
+          <dd class="mt-1 text-[var(--text-secondary)]">Sí, con el tren FGC R5 y el Cremallera (100% adaptados). El Aeri no es accesible para sillas de ruedas.</dd>
+        </div>
+        <div class="border-b border-[var(--border-subtle)] pb-3">
+          <dt class="font-bold">¿Cuándo cierra Can Maçana?</dt>
+          <dd class="mt-1 text-[var(--text-secondary)]">Del 22 de diciembre de 2026 al 10 de enero de 2027 el parking de Can Maçana permanece cerrado.</dd>
+        </div>
+        <div>
+          <dt class="font-bold">Fuentes oficiales</dt>
+          <dd class="mt-1 flex flex-wrap gap-3 text-xs font-semibold">
+            <a href="https://dadesobertes.fgc.cat/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">FGC Dades Obertes ↗</a>
+            <a href="https://aeridemontserrat.com/horaris-i-tarifes/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Aeri de Montserrat ↗</a>
+            <a href="https://transit.gencat.cat/" target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:underline">Servei Català de Trànsit ↗</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </article>
+</BaseLayout>

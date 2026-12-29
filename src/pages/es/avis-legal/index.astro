@@ -1,12 +1,52 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JsonLd from '../../../components/JsonLd.astro';
+import { getLocalizedPath } from '../../../i18n/translations';
+
+const lang = 'es';
+const slug = 'avis-legal';
+const pageUrl = new URL(getLocalizedPath(lang, slug), Astro.site).href;
+const homeUrl = new URL(getLocalizedPath(lang), Astro.site).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Aviso legal y seguridad', item: pageUrl },
+  ],
+};
 ---
 
-<BaseLayout lang="es" slug="avis-legal" title="Aviso legal y privacidad | montserratavui.cat">
-  <article class="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm leading-relaxed text-[var(--text-secondary)]">
-    <h1 class="text-2xl font-extrabold text-[var(--text-primary)]">Aviso legal y exención de responsabilidad</h1>
-    <p><strong>montserratavui.cat</strong> es una guía informativa independiente basada en fuentes públicas y oficiales (Patronat de la Muntanya de Montserrat, Agents Rurals, FGC, Servei Català de Trànsit, Meteocat, Aeri de Montserrat y Abadía de Montserrat).</p>
-    <p>La información tiene carácter orientativo. Prevalecen siempre las indicaciones sobre el terreno de los cuerpos de seguridad, Agents Rurals, Bombers y señalización vial.</p>
-    <p>Este prototipo no utiliza cookies de rastreo ni recoge datos personales.</p>
+<BaseLayout
+  lang={lang}
+  slug={slug}
+  title="Aviso legal, LSSI-CE y seguridad en montaña | montserratavui.cat"
+  description="Aviso legal conforme a la LSSI-CE, privacidad sin cookies de seguimiento y exención de responsabilidad en actividades de montaña."
+>
+  <JsonLd schemas={breadcrumbSchema} />
+
+  <article class="space-y-6">
+    <nav aria-label="Migas de pan" class="text-xs text-[var(--text-secondary)]">
+      <a href={getLocalizedPath(lang)} class="hover:text-[var(--accent)] hover:underline">Inicio</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <span class="font-semibold text-[var(--text-primary)]">Aviso legal</span>
+    </nav>
+
+    <section class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">LSSI-CE y Seguridad</p>
+      <h1 class="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+        Aviso legal, privacidad y seguridad en montaña
+      </h1>
+      <p>
+        <strong>Identificación (LSSI-CE):</strong> <strong>montserratavui.cat</strong> es un proyecto informativo independiente sin ánimo de lucro dedicado a agregar y estructurar el estado público de los accesos, transportes, senderos y meteorología del macizo de Montserrat. No mantiene vinculación orgánica ni comercial con la Abadía de Montserrat, Ferrocarrils de la Generalitat de Catalunya (FGC), Aeri de Montserrat ni el Patronat de la Muntanya de Montserrat.
+      </p>
+      <p>
+        <strong>Seguridad y exención de responsabilidad:</strong> La información publicada tiene carácter estrictamente orientativo. Las condiciones meteorológicas y de acceso en montaña pueden cambiar de forma repentina. Prevalecen siempre las indicaciones sobre el terreno de <strong>Agents Rurals</strong>, <strong>Bombers de la Generalitat</strong>, <strong>Servei Català de Trànsit</strong>, <strong>Patronat</strong> y la señalización oficial.
+      </p>
+      <p>
+        <strong>Privacidad y cookies:</strong> Este sitio web no utiliza cookies publicitarias ni analíticas de seguimiento y no recopila datos personales. Únicamente guarda en el navegador (<code>localStorage</code>) tu preferencia de tema claro/oscuro si la cambias manualmente.
+      </p>
+    </section>
   </article>
 </BaseLayout>
