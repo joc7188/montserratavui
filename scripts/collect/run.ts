@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { StatusItemSchema } from '../../src/lib/schema';
+import { StatusItemSchema, computeGlobalState } from '../../src/lib/schema';
 import { collectFgc } from './fgc';
 import { collectPlaAlfa } from './pla-alfa';
 import { collectWeather } from './weather';
@@ -43,6 +43,7 @@ async function main() {
 
   const output = {
     generated_at: now.toISOString(),
+    global_state: computeGlobalState(items),
     station: {
       code: 'WN',
       name: 'Montserrat - Sant Dimes (918 m)',

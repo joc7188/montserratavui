@@ -65,8 +65,8 @@ export async function collectFgc(now = new Date()): Promise<CollectorOutput> {
 
   try {
     const [timRes, r5Res] = await Promise.all([
-      fetchWithTimeout(FGC_TIM_URL),
-      fetchWithTimeout(FGC_R5_URL),
+      fetchWithTimeout(FGC_TIM_URL, 15000),
+      fetchWithTimeout(FGC_R5_URL, 15000),
     ]);
 
     if (!timRes.ok || !r5Res.ok) {
