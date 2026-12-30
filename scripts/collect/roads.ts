@@ -64,9 +64,6 @@ export async function collectRoads(now = new Date()): Promise<CollectorOutput> {
     );
     const accessRoadsIncident = incidents.filter((i) => i.road === 'BP-1121' || i.road === 'BP-1103');
 
-    // Note: slope stabilization works on BP-1121 & BP-1103 announced autumn 2026 – spring 2027
-    const inSlopeWorksWindow = now < new Date('2027-05-01T00:00:00Z');
-
     let state: TrafficLight = 'OPEN';
     let roadsSub: TrafficLight = 'OPEN';
 
@@ -78,7 +75,7 @@ export async function collectRoads(now = new Date()): Promise<CollectorOutput> {
         code: 'ROAD_CLOSED',
         message: `Tall de carretera detectat a l'entorn de Montserrat: ${incidents.map((i) => i.road).join(', ')}`,
       });
-    } else if (incidents.length > 0 || inSlopeWorksWindow) {
+    } else if (incidents.length > 0) {
       state = 'CAUTION';
       roadsSub = 'CAUTION';
     }
@@ -88,25 +85,25 @@ export async function collectRoads(now = new Date()): Promise<CollectorOutput> {
       ? `Tall o incidència greu detectada (${incList}). Recomanat pujar en FGC R5 + Cremallera.`
       : accessRoadsIncident.length > 0
         ? `Incidències actives a ${incList}. Pàrquing Monistrol-Vila gratuït.`
-        : inSlopeWorksWindow
-          ? `Obres de consolidació de talussos a BP-1121/BP-1103${incList ? ` i avisos a ${incList}` : ''}. Pàrquing Monistrol-Vila gratuït.`
-          : 'Accessos BP-1121 i BP-1103 sense incidències destacades al feed viari.';
+        : incidents.length > 0
+          ? `Avisos puntuals a ${incList}. Accessos principals operatius; pàrquing Monistrol-Vila gratuït.`
+          : 'Accessos BP-1121 i BP-1103 sense incidències al feed viari. Pàrquing Monistrol-Vila gratuït.';
 
     const summaryEs = hasClosure
       ? `Corte o incidencia grave detectada (${incList}). Recomendado subir en FGC R5 + Cremallera.`
       : accessRoadsIncident.length > 0
         ? `Incidencias activas en ${incList}. Parking Monistrol-Vila gratuito.`
-        : inSlopeWorksWindow
-          ? `Obras de consolidación de taludes en BP-1121/BP-1103${incList ? ` y avisos en ${incList}` : ''}. Parking Monistrol-Vila gratuito.`
-          : 'Accesos BP-1121 y BP-1103 sin incidencias destacadas en el feed viario.';
+        : incidents.length > 0
+          ? `Avisos puntuales en ${incList}. Accesos principales operativos; parking Monistrol-Vila gratuito.`
+          : 'Accesos BP-1121 y BP-1103 sin incidencias en el feed viario. Parking Monistrol-Vila gratuito.';
 
     const summaryEn = hasClosure
       ? `Road closure or major incident detected (${incList}). Take FGC R5 + Rack Railway instead.`
       : accessRoadsIncident.length > 0
         ? `Active incidents on ${incList}. Free parking at Monistrol-Vila.`
-        : inSlopeWorksWindow
-          ? `Slope stabilization works on BP-1121/BP-1103${incList ? ` and notices on ${incList}` : ''}. Free parking at Monistrol-Vila.`
-          : 'No major incidents reported on BP-1121 or BP-1103 access roads.';
+        : incidents.length > 0
+          ? `Minor notices on ${incList}. Main access roads clear; free parking at Monistrol-Vila.`
+          : 'BP-1121 and BP-1103 access roads clear in live traffic feed. Free parking at Monistrol-Vila.';
 
     return {
       snapshot: {

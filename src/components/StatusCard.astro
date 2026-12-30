@@ -16,7 +16,7 @@ const title = lang === 'ca' ? item.title_ca : lang === 'es' ? item.title_es : it
 const summary = lang === 'ca' ? item.summary_ca : lang === 'es' ? item.summary_es : item.summary_en;
 const locale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'ca-ES';
 
-const stateIcon: Record<TrafficLight, string> = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: '?' };
+const stateIcon: Record<TrafficLight, string> = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: 'ℹ' };
 
 // Crisp 24x24 stroke icons (lucide-style) per domain area
 const icons: Record<string, string> = {

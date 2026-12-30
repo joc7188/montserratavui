@@ -85,7 +85,7 @@ export async function collectPatronat(
     },
   };
 
-  const climbingState: TrafficLight = isFireClosed ? 'CLOSED' : 'CAUTION';
+  const climbingState: TrafficLight = isFireClosed ? 'CLOSED' : fireLevel === 3 ? 'CAUTION' : 'OPEN';
   const climbing: CollectorOutput = {
     snapshot: {
       source_key: 'patronat_climbing',
@@ -111,25 +111,25 @@ export async function collectPatronat(
       title_en: 'Rock Climbing',
       summary_ca: isFireClosed
         ? 'Escalada prohibida per activació del Pla Alfa nivell 4.'
-        : 'Revisa les zones regulades per nidificació i clausures puntuals (sector Columpi) al mapa oficial.',
+        : 'Escalada permesa al massís. Consulta el mapa oficial per a regulacions puntuals de nidificació.',
       summary_es: isFireClosed
         ? 'Escalada prohibida por activación del Plan Alfa nivel 4.'
-        : 'Revisa las zonas reguladas por nidificación y clausuras puntuales (sector Columpi) en el mapa oficial.',
+        : 'Escalada permitida en el macizo. Consulta el mapa oficial para regulaciones puntuales de nidificación.',
       summary_en: isFireClosed
         ? 'Climbing prohibited due to Pla Alfa level 4 fire risk activation.'
-        : 'Check nesting regulations and specific sector closures (Columpi sector) on the official map.',
+        : 'Climbing allowed in the massif. Check the official map for seasonal bird-nesting regulations.',
       sub_indicators: [
         {
-          label_ca: 'Nidificació',
-          label_es: 'Nidificación',
-          label_en: 'Nesting zones',
-          state: isFireClosed ? 'CLOSED' : 'CAUTION',
+          label_ca: 'Accés general',
+          label_es: 'Acceso general',
+          label_en: 'General access',
+          state: climbingState,
         },
         {
-          label_ca: 'Sector Columpi',
-          label_es: 'Sector Columpi',
-          label_en: 'Columpi sector',
-          state: 'CLOSED',
+          label_ca: 'Regulació nidificació',
+          label_es: 'Regulación nidificación',
+          label_en: 'Nesting regulations',
+          state: isFireClosed ? 'CLOSED' : 'UNCONFIRMED',
         },
       ],
     },

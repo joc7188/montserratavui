@@ -38,7 +38,7 @@ const pillStyle = {
 const dotStyle = {
   OPEN: 'var(--open-dot)', CAUTION: 'var(--caution-dot)', CLOSED: 'var(--closed-dot)', UNCONFIRMED: 'var(--unconf-dot)',
 }[globalState];
-const globalIcon = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: '?' }[globalState];
+const globalIcon = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: 'ℹ' }[globalState];
 const updated = new Date(statusData.generated_at).toLocaleTimeString(locale, {
   hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid', timeZoneName: 'short',
 });
@@ -47,7 +47,7 @@ const tagKeys = ['kids', 'stroller', 'dog', 'rain', 'free'] as const;
 const filterKeys = ['all', 'kids', 'stroller', 'dog', 'rain', 'half_day', 'free'] as const;
 const h1Prefix = lang === 'en' ? 'Montserrat today' : lang === 'es' ? 'Montserrat hoy' : 'Montserrat avui';
 const legendStates = ['OPEN', 'CAUTION', 'CLOSED', 'UNCONFIRMED'] as const;
-const legendIcon = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: '?' } as const;
+const legendIcon = { OPEN: '✓', CAUTION: '▲', CLOSED: '✕', UNCONFIRMED: 'ℹ' } as const;
 const legendCounts = { OPEN: 0, CAUTION: 0, CLOSED: 0, UNCONFIRMED: 0 } as Record<TrafficLight, number>;
 items.forEach((it) => { legendCounts[computeDisplayState(it)]++; });
 ---

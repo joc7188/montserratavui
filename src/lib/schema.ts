@@ -104,8 +104,8 @@ export function computeGlobalState(items: StatusItem[], now = new Date()): Traff
   const states = items.map((item) => computeDisplayState(item, now));
   if (states.includes('CLOSED')) return 'CLOSED';
   if (states.includes('CAUTION')) return 'CAUTION';
-  if (states.includes('UNCONFIRMED')) return 'UNCONFIRMED';
-  return 'OPEN';
+  if (states.includes('OPEN')) return 'OPEN';
+  return 'UNCONFIRMED';
 }
 
 export function filterPlansForToday(
